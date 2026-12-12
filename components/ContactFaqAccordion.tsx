@@ -29,7 +29,7 @@ interface FaqItem {
   iconBg: string;
 }
 
-const FAQ_ITEMS: FaqItem[] = [
+export const FAQ_ITEMS: FaqItem[] = [
   {
     id: 'routing-detection',
     category: 'routing',
@@ -52,7 +52,7 @@ const FAQ_ITEMS: FaqItem[] = [
     contactTopic: 'support',
     question: 'Can I update my App Store or Google Play URLs after sharing or printing QR codes?',
     answer:
-      'Yes. Because your Duo Link slug points to your live workspace configuration in Firestore, you can edit either destination store URL at any time from the Interactive Link Builder without breaking existing social links, ad campaigns, or printed QR codes.',
+      'Yes. Because your Duo Link slug points to your live workspace configuration in Firestore, you can edit either destination store URL at any time from Build a link and see it live without breaking existing social links, ad campaigns, or printed QR codes.',
     highlights: ['Dynamic destination editing', 'Zero broken QR codes', 'Instant Firestore sync'],
     gradientFrame: 'from-neon-cyan/70 via-mint-signal/50 to-neon-violet/45',
     gradientSurface:
@@ -121,6 +121,8 @@ const FAQ_ITEMS: FaqItem[] = [
     iconBg: 'from-neon-violet/25 to-mint-signal/20 border-neon-violet/45 text-purple-300',
   },
 ];
+
+export const CONTACT_FAQ_ITEMS = FAQ_ITEMS;
 
 const CATEGORY_TABS: {
   id: FaqCategory;

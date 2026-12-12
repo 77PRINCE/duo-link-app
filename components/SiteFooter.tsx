@@ -1,8 +1,12 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowUpRight, Mail } from 'lucide-react';
+import { ArrowUpRight, MessageCircle } from 'lucide-react';
 import { DuoLinkLogo } from './BrandAsset';
+
+export const WHATSAPP_NUMBER_DISPLAY = '+237 670 858 875';
+export const WHATSAPP_CONTACT_URL =
+  'https://wa.me/237670858875?text=Hi%20Duo%20Link%2C%20I%27d%20like%20to%20get%20in%20touch!';
 
 export function SiteFooter() {
   return (
@@ -40,10 +44,16 @@ export function SiteFooter() {
               Presets
             </Link>
             <Link
-              href="/#workspace"
+              href="/workspace"
               className="font-body text-label-md text-ink-secondary hover:text-ink-primary transition-colors whitespace-nowrap shrink-0"
             >
-              Telemetry
+              Analytics Workspace
+            </Link>
+            <Link
+              href="/#faq"
+              className="font-body text-label-md text-ink-secondary hover:text-ink-primary transition-colors whitespace-nowrap shrink-0"
+            >
+              FAQ
             </Link>
             <Link
               href="/l/starfall"
@@ -54,11 +64,19 @@ export function SiteFooter() {
             </Link>
             <Link
               href="/contact"
+              className="font-body text-label-md text-ink-secondary hover:text-ink-primary transition-colors whitespace-nowrap shrink-0"
+            >
+              Contact
+            </Link>
+            <a
+              href={WHATSAPP_CONTACT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 font-body text-label-md text-mint-signal hover:opacity-90 transition-opacity whitespace-nowrap shrink-0"
             >
-              <Mail className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Contact Us</span>
-            </Link>
+              <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>WhatsApp</span>
+            </a>
           </nav>
         </div>
 
@@ -70,11 +88,9 @@ export function SiteFooter() {
             <span>Smart App Routing</span>
           </div>
           <div className="flex items-center gap-2 font-mono text-[12px] text-ink-muted">
-            <span>iOS</span>
-            <span aria-hidden="true">/</span>
-            <span>Android</span>
-            <span aria-hidden="true">/</span>
-            <span>Desktop QR</span>
+            <span>WhatsApp {WHATSAPP_NUMBER_DISPLAY}</span>
+            <span aria-hidden="true">·</span>
+            <span>iOS / Android / Desktop QR</span>
           </div>
         </div>
       </div>

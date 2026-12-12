@@ -21,6 +21,8 @@ import { WinterAtmosphere } from './WinterAtmosphere';
 import { SantaHatBadge } from './SantaHatBadge';
 import { DuoLinkAppIcon, DuoLinkLogo } from './BrandAsset';
 import { SiteFooter } from './SiteFooter';
+import { UserWelcomeStrip } from './UserWelcomeStrip';
+import { AnimatedCounter } from './AnimatedCounter';
 import { useFirebaseAuth } from './FirebaseProvider';
 import {
   DevicePlatform,
@@ -29,6 +31,11 @@ import {
   sanitizeSlug,
 } from '@/lib/presets';
 import { getPublicLink, recordRoutingHit } from '@/lib/linksService';
+import {
+  APPLE_STORE_HOSTS,
+  GOOGLE_PLAY_HOSTS,
+  sanitizeExternalUrl,
+} from '@/lib/security';
 
 const emptySubscribe = () => () => {};
 
@@ -194,17 +201,30 @@ export function LiveRouteClient({ slug }: { slug: string }) {
           <Link href="/" className="flex items-center gap-2 shrink-0">
             <DuoLinkLogo />
           </Link>
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1.5 rounded-full glass-subcard px-3.5 py-1.5 font-body text-label-xs text-ink-primary hover:border-glass-border-bright transition-colors whitespace-nowrap"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Back to Link Builder</span>
-          </Link>
+          <div className="flex items-center gap-2">
+            <Link
+              href="/workspace"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-full glass-subcard px-3.5 py-1.5 font-body text-label-xs text-mint-signal hover:border-glass-border-bright transition-colors whitespace-nowrap"
+            >
+              <span>Workspace</span>
+            </Link>
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 rounded-full glass-subcard px-3.5 py-1.5 font-body text-label-xs text-ink-primary hover:border-glass-border-bright transition-colors whitespace-nowrap"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Builder</span>
+            </Link>
+          </div>
         </div>
       </header>
 
-      <main className="relative z-20 flex-1 w-full max-w-2xl mx-auto px-6 py-14 flex items-center justify-center">
+      <UserWelcomeStrip
+        currentPage="route"
+        pageContext={`Live smart route · duolink.to/${clean}`}
+      />
+
+      <main className="relative z-20 flex-1 w-full max-w-2xl mx-auto px-6 py-10 flex items-center justify-center">
         {loading ? (
           <div className="hud-edge glass-panel rounded-xl p-10 w-full flex flex-col items-center gap-4 text-center">
             <Loader2 className="w-8 h-8 text-mint-signal animate-spin" aria-hidden="true" />
@@ -260,7 +280,7 @@ export function LiveRouteClient({ slug }: { slug: string }) {
               <div className="flex items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 font-mono text-mono-sm text-mint-signal tabular-nums">
                   <Zap className="w-3.5 h-3.5" aria-hidden="true" />
-                  {latencyMs}ms
+                  <AnimatedCounter value={latencyMs} suffix="ms" />
                 </span>
                 <button
                   type="button"
@@ -349,34 +369,50 @@ export function LiveRouteClient({ slug }: { slug: string }) {
                 </p>
 
                 <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 pt-2">
-                  {(selectedView === 'ios' || selectedView === 'desktop') && (
-                    <a
-                      href={linkRecord.iosUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="snow-cap-btn inline-flex items-center gap-2 rounded-full bg-pill-light text-pill-dark px-5 py-2.5 font-body text-label-md hover:opacity-95 transition-opacity whitespace-nowrap"
-                    >
-                      <Smartphone className="w-4 h-4" aria-hidden="true" />
-                      <span>Apple App Store</span>
-                      <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                    </a>
-                  )}
-                  {(selectedView === 'android' || selectedView === 'desktop') && (
-                    <a
-                      href={linkRecord.androidUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`snow-cap-btn inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-body text-label-md transition-colors whitespace-nowrap ${
-                        selectedView === 'android'
-                          ? 'bg-pill-light text-pill-dark hover:opacity-95'
-                          : 'glass-subcard text-ink-primary hover:border-glass-border-bright'
-                      }`}
-                    >
-                      <Play className="w-4 h-4" aria-hidden="true" />
-                      <span>Google Play</span>
-                      <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                    </a>
-                  )}
+                  {(selectedView === 'ios' || selectedView === 'desktop') &&
+                    (() => {
+                      const safeIosHref = sanitizeExternalUrl(
+                        linkRecord.iosUrl,
+                        APPLE_STORE_HOSTS
+                      );
+                      if (!safeIosHref) return null;
+                      return (
+                        <a
+                          href={safeIosHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="snow-cap-btn inline-flex items-center gap-2 rounded-full bg-pill-light text-pill-dark px-5 py-2.5 font-body text-label-md hover:opacity-95 transition-opacity whitespace-nowrap"
+                        >
+                          <Smartphone className="w-4 h-4" aria-hidden="true" />
+                          <span>Apple App Store</span>
+                          <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                        </a>
+                      );
+                    })()}
+                  {(selectedView === 'android' || selectedView === 'desktop') &&
+                    (() => {
+                      const safeAndroidHref = sanitizeExternalUrl(
+                        linkRecord.androidUrl,
+                        GOOGLE_PLAY_HOSTS
+                      );
+                      if (!safeAndroidHref) return null;
+                      return (
+                        <a
+                          href={safeAndroidHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={`snow-cap-btn inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-body text-label-md transition-colors whitespace-nowrap ${
+                            selectedView === 'android'
+                              ? 'bg-pill-light text-pill-dark hover:opacity-95'
+                              : 'glass-subcard text-ink-primary hover:border-glass-border-bright'
+                          }`}
+                        >
+                          <Play className="w-4 h-4" aria-hidden="true" />
+                          <span>Google Play</span>
+                          <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                        </a>
+                      );
+                    })()}
                 </div>
               </div>
             </div>

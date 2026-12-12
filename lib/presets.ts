@@ -45,10 +45,8 @@ export interface ClickEventRecord {
 }
 
 export const DUO_LINK_ASSETS = {
-  logoUrl:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDPZpYW0yW0zZRlDqpJTUiJTG1ISRwyQuceX46p7IA_3LY0afN3sio2J9IrTjbOIyIQAnv7NDBJe5anFXslES-uPV1Prgk4El5pdpzVCnoKhVTww2A08EeSJ3WvTiLTQdjapmGEA87fnYVb9soV9Y7VDnlC_giRi7ja-YzWbhzwE7sStD9uVBVB9j7OrvG6fLn-3qw5v7S-EfsGMpu9n0n72AMTeR1YPz0ON3eivHejHD4F0n5XFmUlZdnV',
-  iconUrl:
-    'https://lh3.googleusercontent.com/aida/ALJJyrD61mQ9zoi_zbrfmoiODeo60gZAGh-UQU2yxO6oLGmA4WvHnqjYcvL9HCc1xywbVbR5ya66_KZoKtfrSXoWyGOKTM2xz-m24pF7kb88COcmQ35yCjv-Y-t9CBLikAU92mwxFeeQqXlXgvJV27iFmHAzwx_GRHMSUe-b-TqLRosZOavhB8GadbA7dBIYFmspH-CNHxCI3zsBkeNaxRb94zMXyREXmMkeVuVFXprlPWukJ6XufUGTdskOl8ig',
+  logoUrl: '/assets/aistudio/image_dd2bc4db_7d9539f3.png',
+  iconUrl: '/assets/aistudio/image_dd2bc4db_7d9539f3.png',
 };
 
 export const PRESET_ORDER: PresetKey[] = ['starfall', 'pixel', 'lumen'];

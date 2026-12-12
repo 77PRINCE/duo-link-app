@@ -29,6 +29,12 @@ import {
   RESERVED_SLUGS,
   isValidSlugFormat,
 } from './presets';
+import {
+  APPLE_STORE_HOSTS,
+  GOOGLE_PLAY_HOSTS,
+  sanitizeExternalUrl,
+  sanitizeTextInput,
+} from './security';
 
 export type SlugAvailability = 'available' | 'owned' | 'taken' | 'invalid';
 
@@ -116,11 +122,17 @@ export async function saveOrPublishLink(input: SaveLinkInput): Promise<DuoLinkRe
   const docRef = doc(db, 'links', input.slug);
   const docPath = `links/${input.slug}`;
 
-  const safeAppName = input.appName.trim().slice(0, MAX_APP_NAME_LEN) || input.slug;
-  const safeIosUrl = input.iosUrl.trim().slice(0, MAX_URL_LEN);
-  const safeAndroidUrl = input.androidUrl.trim().slice(0, MAX_URL_LEN);
-  const safeFallbackUrl = (input.fallbackUrl || '').trim().slice(0, MAX_URL_LEN);
-  const safeOwnerName = (input.ownerName || 'Studio Creator').trim().slice(0, MAX_OWNER_NAME_LEN);
+  const safeAppName = sanitizeTextInput(input.appName, MAX_APP_NAME_LEN) || input.slug;
+  const safeIosUrl = sanitizeExternalUrl(input.iosUrl, APPLE_STORE_HOSTS);
+  const safeAndroidUrl = sanitizeExternalUrl(input.androidUrl, GOOGLE_PLAY_HOSTS);
+  const safeFallbackUrl = input.fallbackUrl?.trim()
+    ? sanitizeExternalUrl(input.fallbackUrl) || ''
+    : '';
+  const safeOwnerName = sanitizeTextInput(input.ownerName, MAX_OWNER_NAME_LEN) || 'Studio Creator';
+
+  if (!safeIosUrl || !safeAndroidUrl) {
+    throw new Error('Please provide valid HTTPS Apple App Store and Google Play URLs.');
+  }
 
   let existingSnap;
   try {
@@ -311,4 +323,31 @@ export async function getLinkClicks(slug: string, uid: string): Promise<ClickEve
   } catch (error) {
     handleFirestoreError(error, OperationType.LIST, colPath);
   }
+}
+
+/**
+ * Loads recent redirect click telemetry across up to 10 of the signed-in user's links.
+ * Uses bounded one-time getDocs reads (quota-efficient, no per-item listeners).
+ */
+export async function getRecentWorkspaceClicks(
+  slugs: string[],
+  uid: string
+): Promise<ClickEventRecord[]> {
+  const targetSlugs = slugs.slice(0, 10);
+  if (targetSlugs.length === 0) return [];
+
+  const results = await Promise.all(
+    targetSlugs.map(async (slug) => {
+      try {
+        return await getLinkClicks(slug, uid);
+      } catch {
+        return [] as ClickEventRecord[];
+      }
+    })
+  );
+
+  return results
+    .flat()
+    .sort((a, b) => b.createdAtMs - a.createdAtMs)
+    .slice(0, 150);
 }

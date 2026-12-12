@@ -1,6 +1,10 @@
 {
-  "name": "Duo Link",
-  "description": "Smart app-store link router. Share one URL across iOS, Android, and desktop with instant native store routing, live device simulation, and click telemetry.",
+  "name": "DuoLink",
+  "version": "1.0.0",
+  "description": "One shareable link that opens the right destination on every device — App Store, Google Play, a deep-linked in-app screen, or a web fallback. Signed, abuse-resistant redirects with privacy-first click analytics. A no-SDK replacement for Firebase Dynamic Links.",
+  "category": "Marketing / Developer Tools",
+  "publisher": "Your Company",
+  "tags": ["one link ,right destination","deep link", "dynamic link", "app store redirect", "universal link", "deferred deep link", "firebase dynamic links alternative"],
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

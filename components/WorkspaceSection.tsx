@@ -27,6 +27,7 @@ import {
   PRESET_ORDER,
   STUDIO_PRESETS,
 } from '@/lib/presets';
+import { AnimatedCounter } from './AnimatedCounter';
 
 interface WorkspaceSectionProps {
   isSignedIn: boolean;
@@ -147,20 +148,33 @@ export function WorkspaceSection({
             <div className="flex flex-wrap items-center gap-5 font-mono text-mono-sm tabular-nums">
               <div className="flex flex-col">
                 <span className="font-body text-label-xs text-ink-muted">Active links</span>
-                <span className="text-ink-primary font-bold text-base">{links.length}</span>
+                <span className="text-ink-primary font-bold text-base">
+                  <AnimatedCounter value={links.length} formatLocale />
+                </span>
               </div>
               <div className="h-7 w-px bg-glass-border" aria-hidden="true" />
               <div className="flex flex-col">
                 <span className="font-body text-label-xs text-ink-muted">Recorded hits</span>
-                <span className="text-mint-signal font-bold text-base">{totalClicks}</span>
+                <span className="text-mint-signal font-bold text-base">
+                  <AnimatedCounter value={totalClicks} formatLocale />
+                </span>
               </div>
               <div className="h-7 w-px bg-glass-border" aria-hidden="true" />
               <div className="flex flex-col">
                 <span className="font-body text-label-xs text-ink-muted">iOS / Play / Web</span>
                 <span className="text-neon-cyan font-bold text-base">
-                  {totals.ios} / {totals.android} / {totals.desktop}
+                  <AnimatedCounter value={totals.ios} formatLocale /> /{' '}
+                  <AnimatedCounter value={totals.android} formatLocale /> /{' '}
+                  <AnimatedCounter value={totals.desktop} formatLocale />
                 </span>
               </div>
+              <Link
+                href="/workspace"
+                className="snow-cap-btn inline-flex items-center gap-1.5 rounded-full bg-pill-light text-pill-dark px-4 py-2 font-body text-label-xs hover:opacity-95 transition-opacity whitespace-nowrap shrink-0"
+              >
+                <span>Open Full Analytics</span>
+                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </Link>
             </div>
           ) : (
             <button
@@ -299,7 +313,7 @@ export function WorkspaceSection({
                   </h3>
                   <p className="font-body text-body-sm text-ink-muted max-w-sm">
                     {links.length === 0
-                      ? 'Configure a slug and store URLs in the Interactive Link Builder above, then click Publish & copy or Save to workspace.'
+                      ? 'Configure a slug and store URLs under Build a link and see it live above, then click Publish & copy or Save to workspace.'
                       : 'Try clearing your search filter or switching between Published and Draft tabs.'}
                   </p>
                 </div>
@@ -415,15 +429,25 @@ export function WorkspaceSection({
                         {/* Metrics + Simulate Real Click Telemetry Controls */}
                         <div className="flex flex-wrap items-center justify-between gap-3 pt-2.5 border-t border-glass-border">
                           <div className="flex items-center gap-2 font-mono text-mono-sm text-ink-muted tabular-nums">
-                            <span className="text-ink-primary">{hits} hits</span>
+                            <span className="text-ink-primary">
+                              <AnimatedCounter value={hits} suffix=" hits" formatLocale />
+                            </span>
                             <span aria-hidden="true">·</span>
-                            <span>{link.iosClicks} iOS</span>
+                            <span>
+                              <AnimatedCounter value={link.iosClicks} suffix=" iOS" formatLocale />
+                            </span>
                             <span aria-hidden="true">·</span>
-                            <span>{link.androidClicks} Play</span>
+                            <span>
+                              <AnimatedCounter value={link.androidClicks} suffix=" Play" formatLocale />
+                            </span>
                             <span aria-hidden="true">·</span>
-                            <span>{link.desktopClicks} Web</span>
+                            <span>
+                              <AnimatedCounter value={link.desktopClicks} suffix=" Web" formatLocale />
+                            </span>
                             <span aria-hidden="true">·</span>
-                            <span className="text-mint-signal">{link.avgLatencyMs}ms</span>
+                            <span className="text-mint-signal">
+                              <AnimatedCounter value={link.avgLatencyMs} suffix="ms" />
+                            </span>
                           </div>
 
                           <div className="flex items-center gap-1.5 flex-wrap">

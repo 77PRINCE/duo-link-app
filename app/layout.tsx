@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Anton, Big_Shoulders, Instrument_Sans, Space_Mono } from 'next/font/google';
 import './globals.css';
 import { FirebaseProvider } from '@/components/FirebaseProvider';
+import { getSiteUrl } from '@/lib/siteUrl';
 
 const bigShoulders = Big_Shoulders({
   subsets: ['latin'],
@@ -32,20 +33,70 @@ const spaceMono = Space_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Duo Link — One link. Every app store.',
+  metadataBase: new URL(getSiteUrl()),
+  title: {
+    default: 'Duo Link — Smart App Store Link Router for iOS & Android',
+    template: '%s | Duo Link',
+  },
   description:
-    'Smart app-store link router. Share one URL across iOS, Android, and desktop with instant native store routing, live device simulation, and click telemetry.',
+    'Route iOS, Android, and desktop traffic from one smart URL. Test instant App Store and Google Play redirects, QR fallbacks, and click analytics.',
+  keywords: [
+    'app store smart link',
+    'universal app link router',
+    'iOS App Store Google Play redirect',
+    'mobile app QR code generator',
+    'Firebase Dynamic Links alternative',
+    'app marketing link analytics',
+    'custom domain app link',
+  ],
+  authors: [{ name: 'Duo Link' }],
+  creator: 'Duo Link',
+  publisher: 'Duo Link',
+  alternates: {
+    canonical: '/',
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
+  icons: {
+    icon: [
+      { url: '/assets/aistudio/image_dd2bc4db_7d9539f3.png?v=3', type: 'image/png' },
+      { url: '/favicon.png?v=3', type: 'image/png' },
+    ],
+    shortcut: '/assets/aistudio/image_dd2bc4db_7d9539f3.png?v=3',
+    apple: '/assets/aistudio/image_dd2bc4db_7d9539f3.png?v=3',
+  },
   openGraph: {
-    title: 'Duo Link — One link. Every app store.',
+    title: 'Duo Link — Smart App Store Link Router for iOS & Android',
     description:
-      'Smart app-store link router. Share one URL across iOS, Android, and desktop with instant native store routing, live device simulation, and click telemetry.',
+      'Route iOS, Android, and desktop traffic from one smart URL. Test instant App Store and Google Play redirects, QR fallbacks, and click analytics.',
+    url: '/',
+    siteName: 'Duo Link',
+    locale: 'en_US',
     type: 'website',
+    images: [
+      {
+        url: '/favicon.png?v=3',
+        width: 1024,
+        height: 1024,
+        alt: 'Duo Link — Smart App Store Link Router',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Duo Link — One link. Every app store.',
+    title: 'Duo Link — Smart App Store Link Router for iOS & Android',
     description:
-      'Smart app-store link router. Share one URL across iOS, Android, and desktop with instant native store routing, live device simulation, and click telemetry.',
+      'Route iOS, Android, and desktop traffic from one smart URL. Test instant App Store and Google Play redirects, QR fallbacks, and click analytics.',
+    images: ['/favicon.png?v=3'],
   },
 };
 

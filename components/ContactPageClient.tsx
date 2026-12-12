@@ -21,14 +21,21 @@ import {
   ArrowLeft,
   Sparkles,
   Lock,
+  MessageCircle,
+  ExternalLink,
 } from 'lucide-react';
 import { ParticleMeshCanvas } from './ParticleMeshCanvas';
 import { WinterAtmosphere } from './WinterAtmosphere';
 import { SantaHatBadge } from './SantaHatBadge';
 import { DuoLinkAppIcon, DuoLinkLogo } from './BrandAsset';
-import { SiteFooter } from './SiteFooter';
+import {
+  SiteFooter,
+  WHATSAPP_CONTACT_URL,
+  WHATSAPP_NUMBER_DISPLAY,
+} from './SiteFooter';
 import { ContactFaqAccordion } from './ContactFaqAccordion';
 import { GoogleAuthModal } from './GoogleAuthModal';
+import { UserWelcomeStrip } from './UserWelcomeStrip';
 import { useFirebaseAuth } from './FirebaseProvider';
 import {
   ContactMessageRecord,
@@ -83,6 +90,7 @@ export function ContactPageClient() {
     ticketId: string;
     receivedAt: string;
     savedToCloud: boolean;
+    whatsappHref: string;
   } | null>(null);
   const [authModalOpen, setAuthModalOpen] = useState(false);
 
@@ -272,10 +280,14 @@ export function ContactPageClient() {
         }
       }
 
+      const waText = encodeURIComponent(
+        `Hi Duo Link! [Ticket ${data.ticketId}]\nName: ${trimmedName}\nTopic: ${topic}\nMessage: ${trimmedMessage}`
+      );
       setReceipt({
         ticketId: data.ticketId,
         receivedAt: data.receivedAt || new Date().toISOString(),
         savedToCloud,
+        whatsappHref: `https://wa.me/237670858875?text=${waText}`,
       });
       setMessage('');
     } catch {
@@ -317,10 +329,10 @@ export function ContactPageClient() {
               Presets
             </Link>
             <Link
-              href="/#workspace"
+              href="/workspace"
               className="py-1 font-body text-label-md text-ink-muted hover:text-ink-primary transition-colors whitespace-nowrap shrink-0"
             >
-              Telemetry
+              Workspace
             </Link>
             <Link
               href="/contact"
@@ -360,10 +372,19 @@ export function ContactPageClient() {
         </div>
       </header>
 
+      <UserWelcomeStrip
+        currentPage="contact"
+        pageContext="Contact & Support · Direct team line"
+        onOpenSignIn={() => {
+          clearAuthError();
+          setAuthModalOpen(true);
+        }}
+      />
+
       {/* Main Simplistic Contact Stage */}
       <main
         id="contact-us-container"
-        className="relative z-20 flex-1 w-full max-w-[1280px] mx-auto px-6 sm:px-8 pt-12 pb-20 flex flex-col justify-center"
+        className="relative z-20 flex-1 w-full max-w-[1280px] mx-auto px-6 sm:px-8 pt-8 pb-20 flex flex-col justify-center"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Column: Simplistic Editorial Intro */}
@@ -381,8 +402,20 @@ export function ContactPageClient() {
                 Say hello to Duo Link.
               </h1>
               <p className="font-body text-body-lead text-ink-secondary text-pretty max-w-prose">
-                Need a branded routing domain, high-volume app launch support, or a custom integration? Drop us a note and our team will reply directly.
+                Need a branded routing domain, high-volume app launch support, or a custom integration? Message us directly on WhatsApp or send a quick note below.
               </p>
+              <div className="pt-1">
+                <a
+                  href={WHATSAPP_CONTACT_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="snow-cap-btn inline-flex items-center gap-2.5 rounded-full bg-pill-light text-pill-dark px-6 py-3 font-body text-label-md hover:opacity-95 transition-opacity whitespace-nowrap shrink-0"
+                >
+                  <MessageCircle className="w-4 h-4 text-emerald-600" aria-hidden="true" />
+                  <span>WhatsApp {WHATSAPP_NUMBER_DISPLAY}</span>
+                  <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                </a>
+              </div>
             </div>
 
             {/* Quiet Unboxed Direct Info */}
@@ -409,7 +442,7 @@ export function ContactPageClient() {
                   app.yourdomain.com
                 </span>
                 <span className="font-body text-body-sm text-ink-muted">
-                  Zero-downtime edge DNS onboarding
+                  Guided CNAME DNS setup with managed HTTPS
                 </span>
               </div>
             </div>
@@ -512,19 +545,23 @@ export function ContactPageClient() {
                       </p>
                     </div>
                     <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                      <a
+                        href={receipt.whatsappHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="snow-cap-btn inline-flex items-center gap-2 rounded-full bg-pill-light text-pill-dark px-5 py-2.5 font-body text-label-md hover:opacity-95 transition-opacity whitespace-nowrap"
+                      >
+                        <MessageCircle className="w-4 h-4 text-emerald-600" aria-hidden="true" />
+                        <span>Continue on WhatsApp</span>
+                        <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                      </a>
                       <button
                         type="button"
                         onClick={() => setReceipt(null)}
-                        className="rounded-full bg-pill-light text-pill-dark px-5 py-2.5 font-body text-label-md hover:opacity-95 transition-opacity whitespace-nowrap"
+                        className="rounded-full glass-subcard px-5 py-2.5 font-body text-label-md text-ink-primary hover:border-glass-border-bright transition-colors whitespace-nowrap"
                       >
                         Send another message
                       </button>
-                      <Link
-                        href="/"
-                        className="rounded-full glass-subcard px-5 py-2.5 font-body text-label-md text-ink-primary hover:border-glass-border-bright transition-colors whitespace-nowrap"
-                      >
-                        Return to Builder
-                      </Link>
                     </div>
                   </motion.div>
                 ) : (
@@ -669,18 +706,33 @@ export function ContactPageClient() {
                           ? 'Signed in · Ticket will also be saved to your workspace.'
                           : 'No login required to reach out.'}
                       </span>
-                      <button
-                        type="submit"
-                        disabled={submitting}
-                        className="snow-cap-btn inline-flex items-center gap-2 rounded-full bg-pill-light text-pill-dark px-6 py-2.5 font-body text-label-md hover:opacity-95 transition-opacity whitespace-nowrap shrink-0 disabled:opacity-70"
-                      >
-                        {submitting ? (
-                          <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
-                        ) : (
-                          <Send className="w-4 h-4" aria-hidden="true" />
-                        )}
-                        <span>{submitting ? 'Sending...' : 'Send message'}</span>
-                      </button>
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        <a
+                          href={`https://wa.me/237670858875?text=${encodeURIComponent(
+                            message.trim()
+                              ? `Hi Duo Link! (${topic})${name.trim() ? ` - ${name.trim()}` : ''}: ${message.trim()}`
+                              : `Hi Duo Link! I'd like to talk about ${topic}.`
+                          )}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="snow-cap-btn inline-flex items-center gap-2 rounded-full glass-subcard px-4 py-2.5 font-body text-label-md text-mint-signal hover:border-glass-border-bright transition-colors whitespace-nowrap shrink-0"
+                        >
+                          <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                          <span>Open WhatsApp</span>
+                        </a>
+                        <button
+                          type="submit"
+                          disabled={submitting}
+                          className="snow-cap-btn inline-flex items-center gap-2 rounded-full bg-pill-light text-pill-dark px-6 py-2.5 font-body text-label-md hover:opacity-95 transition-opacity whitespace-nowrap shrink-0 disabled:opacity-70"
+                        >
+                          {submitting ? (
+                            <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+                          ) : (
+                            <Send className="w-4 h-4" aria-hidden="true" />
+                          )}
+                          <span>{submitting ? 'Sending...' : 'Send message'}</span>
+                        </button>
+                      </div>
                     </div>
                   </motion.form>
                 )}

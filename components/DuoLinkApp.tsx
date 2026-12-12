@@ -27,8 +27,11 @@ import { WinterAtmosphere } from './WinterAtmosphere';
 import { SantaHatBadge } from './SantaHatBadge';
 import { GoogleAuthModal } from './GoogleAuthModal';
 import { WorkspaceSection } from './WorkspaceSection';
+import { LandingFaqSection } from './LandingFaqSection';
 import { SiteFooter } from './SiteFooter';
 import { DuoLinkAppIcon, DuoLinkLogo } from './BrandAsset';
+import { UserWelcomeStrip } from './UserWelcomeStrip';
+import { AnimatedCounter } from './AnimatedCounter';
 import {
   ClickEventRecord,
   DevicePlatform,
@@ -52,7 +55,7 @@ import {
   subscribeToUserLinks,
 } from '@/lib/linksService';
 
-type NavTab = 'sandbox' | 'presets' | 'telemetry';
+type NavTab = 'sandbox' | 'presets' | 'telemetry' | 'faq';
 
 export function DuoLinkApp() {
   const { user, authReady, signingIn, authError, signInWithGoogle, logOut, clearAuthError } =
@@ -597,20 +600,26 @@ export function DuoLinkApp() {
             >
               Presets
             </a>
+            <Link
+              href="/workspace"
+              className="py-1 font-body text-label-md text-ink-muted hover:text-mint-signal transition-colors whitespace-nowrap shrink-0"
+            >
+              Workspace
+            </Link>
             <a
-              href="#workspace"
-              onClick={() => setActiveNav('telemetry')}
+              href="#faq"
+              onClick={() => setActiveNav('faq')}
               className={`relative py-1 font-body text-label-md transition-colors whitespace-nowrap shrink-0 ${
-                activeNav === 'telemetry'
+                activeNav === 'faq'
                   ? 'text-mint-signal border-b-2 border-mint-signal'
                   : 'text-ink-muted hover:text-ink-primary'
               }`}
             >
-              Telemetry
+              FAQ
             </a>
             <Link
               href="/contact"
-              className="py-1 font-body text-label-md text-ink-muted hover:text-ink-primary transition-colors whitespace-nowrap shrink-0"
+              className="py-1 font-body text-label-md text-ink-muted hover:text-mint-signal transition-colors whitespace-nowrap shrink-0"
             >
               Contact
             </Link>
@@ -655,19 +664,16 @@ export function DuoLinkApp() {
                           {user.email}
                         </span>
                       </div>
-                      <a
-                        href="#workspace"
-                        onClick={() => {
-                          setAccountMenuOpen(false);
-                          setActiveNav('telemetry');
-                        }}
-                        className="rounded-sm px-2.5 py-1.5 font-body text-label-xs text-ink-secondary hover:bg-white/5 hover:text-ink-primary transition-colors flex items-center justify-between"
+                      <Link
+                        href="/workspace"
+                        onClick={() => setAccountMenuOpen(false)}
+                        className="rounded-sm px-2.5 py-1.5 font-body text-label-xs text-mint-signal hover:bg-white/5 transition-colors flex items-center justify-between"
                       >
-                        <span>Saved Duo Links</span>
+                        <span>Analytics Workspace</span>
                         <span className="font-mono text-mint-signal tabular-nums">
                           {userLinks.length}
                         </span>
-                      </a>
+                      </Link>
                       <button
                         type="button"
                         onClick={async () => {
@@ -703,8 +709,28 @@ export function DuoLinkApp() {
         </div>
       </header>
 
+      {/* Site-Wide Personalized Welcome Banner */}
+      <UserWelcomeStrip
+        currentPage="home"
+        pageContext="Build a link and see it live · Instant iOS, Google Play & Desktop QR routing"
+        linksCount={user ? userLinks.length : undefined}
+        totalRedirects={
+          user
+            ? userLinks.reduce(
+                (sum, l) => sum + l.iosClicks + l.androidClicks + l.desktopClicks,
+                0
+              )
+            : undefined
+        }
+        onOpenSignIn={() => {
+          clearAuthError();
+          setPendingAction('signin');
+          setAuthModalOpen(true);
+        }}
+      />
+
       {/* Main Asymmetric Hero + 3D Layered Glassmorphism Workbench */}
-      <main className="relative z-20 flex-1 w-full max-w-[1280px] mx-auto px-6 sm:px-8 pt-10 pb-16 flex flex-col justify-center">
+      <main className="relative z-20 flex-1 w-full max-w-[1280px] mx-auto px-6 sm:px-8 pt-6 pb-16 flex flex-col justify-center">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           {/* Left Column: Hero Pitch + Dual Pill CTAs + Bottom-Left Telemetry Widgets */}
           <motion.section
@@ -724,13 +750,13 @@ export function DuoLinkApp() {
 
               <div className="flex flex-col gap-2.5 max-w-full">
                 <p className="font-body text-body-lead text-ink-secondary text-pretty max-w-prose">
-                  Share a single URL everywhere. Test
+                  Share one smart URL everywhere. Preview
                 </p>
                 <span className="obelisk-routing-callout">
                   instant native store routing
                 </span>
                 <p className="font-body text-body-lead text-ink-secondary text-pretty max-w-prose">
-                  across iOS, Android, and desktop right here before creating an account.
+                  across the Apple App Store, Google Play, and desktop QR fallback before you sign in.
                 </p>
               </div>
             </div>
@@ -800,8 +826,12 @@ export function DuoLinkApp() {
                   />
                 </div>
                 <div className="flex items-center justify-between font-mono text-mono-sm text-ink-muted tabular-nums">
-                  <span>{telemetrySummary.iosPct}% iOS</span>
-                  <span>{telemetrySummary.androidPct}% Play</span>
+                  <span>
+                    <AnimatedCounter value={telemetrySummary.iosPct} suffix="% iOS" />
+                  </span>
+                  <span>
+                    <AnimatedCounter value={telemetrySummary.androidPct} suffix="% Play" />
+                  </span>
                 </div>
               </div>
 
@@ -810,7 +840,7 @@ export function DuoLinkApp() {
                 <div className="flex flex-col gap-1">
                   <span className="font-body text-label-xs text-ink-secondary">Edge latency</span>
                   <span className="font-display uppercase text-headline-panel text-ink-primary tabular-nums">
-                    {telemetrySummary.latencyMs}ms
+                    <AnimatedCounter value={telemetrySummary.latencyMs} suffix="ms" />
                   </span>
                   <span className="font-body text-label-xs text-ink-muted">Direct route</span>
                 </div>
@@ -834,10 +864,11 @@ export function DuoLinkApp() {
                       strokeDasharray="119.4"
                       strokeDashoffset={strokeDashoffset}
                       strokeLinecap="round"
+                      className="transition-[stroke-dashoffset] duration-300 ease-out"
                     />
                   </svg>
                   <span className="absolute font-mono text-mono-sm text-ink-primary tabular-nums">
-                    {telemetrySummary.uptimePct}%
+                    <AnimatedCounter value={telemetrySummary.uptimePct} suffix="%" />
                   </span>
                 </div>
               </div>
@@ -874,7 +905,7 @@ export function DuoLinkApp() {
                   <DuoLinkAppIcon />
                   <div className="flex flex-col gap-0.5">
                     <h2 className="font-display uppercase text-headline-panel text-ink-primary">
-                      Interactive Link Builder
+                      Build a link and see it live
                     </h2>
                     <p className="font-body text-body-sm text-ink-muted">
                       Edit any field or switch presets to test device routing.
@@ -1135,7 +1166,7 @@ export function DuoLinkApp() {
                           {simContent.osBadge}
                         </span>
                         <span className="font-mono text-mono-sm text-ink-muted tabular-nums">
-                          ~{telemetrySummary.latencyMs}ms
+                          <AnimatedCounter value={telemetrySummary.latencyMs} prefix="~" suffix="ms" />
                         </span>
                       </div>
                       <h3
@@ -1160,9 +1191,22 @@ export function DuoLinkApp() {
                 {/* Live Simulator Action Row */}
                 <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
                   <span className="font-mono text-[11px] text-ink-muted">
-                    {currentOwnedLink
-                      ? `Live in workspace · ${currentOwnedLink.iosClicks + currentOwnedLink.androidClicks + currentOwnedLink.desktopClicks} recorded hits`
-                      : 'Interactive preview · Ready to publish'}
+                    {currentOwnedLink ? (
+                      <>
+                        Live in workspace ·{' '}
+                        <AnimatedCounter
+                          value={
+                            currentOwnedLink.iosClicks +
+                            currentOwnedLink.androidClicks +
+                            currentOwnedLink.desktopClicks
+                          }
+                          suffix=" recorded hits"
+                          formatLocale
+                        />
+                      </>
+                    ) : (
+                      'Interactive preview · Ready to publish'
+                    )}
                   </span>
                   <div className="flex items-center gap-3">
                     {currentOwnedLink && (
@@ -1251,6 +1295,9 @@ export function DuoLinkApp() {
           setAuthModalOpen(true);
         }}
       />
+
+      {/* Simplistic Landing Page FAQ Accordion */}
+      <LandingFaqSection />
 
       {/* Shared Glassmorphism Footer */}
       <SiteFooter />
