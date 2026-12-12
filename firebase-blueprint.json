@@ -1,0 +1,223 @@
+{
+  "entities": {
+    "DuoLink": {
+      "title": "DuoLink",
+      "description": "A smart app-store routing link owned by an authenticated creator, keyed by its custom URL slug.",
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string",
+          "description": "Unique lowercase URL slug for duolink.to/{slug}",
+          "minLength": 2,
+          "maxLength": 50,
+          "pattern": "^[a-z0-9][a-z0-9_-]{0,48}[a-z0-9]$"
+        },
+        "appName": {
+          "type": "string",
+          "description": "Display name of the linked mobile application",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "iosUrl": {
+          "type": "string",
+          "description": "Apple App Store destination URL",
+          "minLength": 24,
+          "maxLength": 500,
+          "pattern": "^https://(apps|itunes)\\.apple\\.com/.+$"
+        },
+        "androidUrl": {
+          "type": "string",
+          "description": "Google Play Store destination URL",
+          "minLength": 36,
+          "maxLength": 500,
+          "pattern": "^https://play\\.google\\.com/store/apps/.+$"
+        },
+        "fallbackUrl": {
+          "type": "string",
+          "description": "Optional desktop fallback landing URL",
+          "maxLength": 500
+        },
+        "status": {
+          "type": "string",
+          "description": "Publication lifecycle status of the Duo Link",
+          "enum": ["draft", "published"]
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the link owner",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "ownerName": {
+          "type": "string",
+          "description": "Non-PII display label for the creator workspace",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "iosClicks": {
+          "type": "integer",
+          "description": "Total recorded iOS App Store redirects"
+        },
+        "androidClicks": {
+          "type": "integer",
+          "description": "Total recorded Android Google Play redirects"
+        },
+        "desktopClicks": {
+          "type": "integer",
+          "description": "Total recorded desktop fallback views"
+        },
+        "avgLatencyMs": {
+          "type": "integer",
+          "description": "Measured routing latency in milliseconds"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the link was created"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the link was last updated"
+        }
+      },
+      "required": [
+        "slug",
+        "appName",
+        "iosUrl",
+        "androidUrl",
+        "fallbackUrl",
+        "status",
+        "ownerId",
+        "ownerName",
+        "iosClicks",
+        "androidClicks",
+        "desktopClicks",
+        "avgLatencyMs",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ClickEvent": {
+      "title": "ClickEvent",
+      "description": "An individual routing telemetry event recorded under a parent DuoLink.",
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string",
+          "description": "Parent DuoLink slug",
+          "minLength": 2,
+          "maxLength": 50,
+          "pattern": "^[a-z0-9][a-z0-9_-]{0,48}[a-z0-9]$"
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "Owner UID copied from the parent DuoLink for strict ownership scoping",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "platform": {
+          "type": "string",
+          "description": "Detected or simulated visitor device platform",
+          "enum": ["ios", "android", "desktop"]
+        },
+        "latencyMs": {
+          "type": "integer",
+          "description": "Observed redirect evaluation latency in milliseconds"
+        },
+        "targetUrl": {
+          "type": "string",
+          "description": "Resolved destination URL for the routing event",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the routing event occurred"
+        }
+      },
+      "required": [
+        "slug",
+        "ownerId",
+        "platform",
+        "latencyMs",
+        "targetUrl",
+        "createdAt"
+      ]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "A private owner-scoped support or partnership inquiry submitted from the Contact Us page.",
+      "type": "object",
+      "properties": {
+        "ticketId": {
+          "type": "string",
+          "description": "Generated ticket reference identifier",
+          "minLength": 4,
+          "maxLength": 24,
+          "pattern": "^DL-[A-Z0-9-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the authenticated sender",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "senderName": {
+          "type": "string",
+          "description": "Sender display name",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "topic": {
+          "type": "string",
+          "description": "Inquiry category",
+          "enum": ["support", "custom-domain", "partnership", "feedback"]
+        },
+        "message": {
+          "type": "string",
+          "description": "Inquiry message body",
+          "minLength": 5,
+          "maxLength": 1500
+        },
+        "status": {
+          "type": "string",
+          "description": "Inquiry status",
+          "enum": ["received"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the inquiry was created"
+        }
+      },
+      "required": [
+        "ticketId",
+        "ownerId",
+        "senderName",
+        "topic",
+        "message",
+        "status",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/links/{slug}": {
+      "schema": { "$ref": "#/entities/DuoLink" },
+      "description": "Stores custom Duo Link routing configurations and aggregate click metrics keyed by slug."
+    },
+    "/links/{slug}/clicks/{clickId}": {
+      "schema": { "$ref": "#/entities/ClickEvent" },
+      "description": "Stores bounded click and simulation routing telemetry events under each Duo Link."
+    },
+    "/contactMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Stores owner-scoped contact inquiries submitted by signed-in Duo Link users."
+    }
+  }
+}

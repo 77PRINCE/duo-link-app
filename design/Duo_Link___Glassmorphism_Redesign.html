@@ -1,0 +1,806 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Duo Link — Glassmorphism Redesign</title>
+  <link rel="icon" type="image/png" href="../../uploads/favicon-ce0653.png">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'obsidian': '#090B11',
+            'obsidian-scrim': 'rgba(9, 11, 17, 0.78)',
+            'glass-surface': 'rgba(18, 21, 32, 0.62)',
+            'glass-elevated': 'rgba(26, 30, 46, 0.72)',
+            'glass-input': 'rgba(10, 12, 20, 0.68)',
+            'glass-border': 'rgba(255, 255, 255, 0.14)',
+            'glass-border-bright': 'rgba(255, 255, 255, 0.28)',
+            'ink-primary': '#F8FAFC',
+            'ink-secondary': '#CBD5E1',
+            'ink-muted': '#94A3B8',
+            'neon-blue': '#3B82F6',
+            'neon-cyan': '#38BDF8',
+            'neon-violet': '#A855F7',
+            'mint-signal': '#34D399',
+            'mint-bg': 'rgba(52, 211, 153, 0.14)',
+            'pill-light': '#F8FAFC',
+            'pill-dark': '#090B11',
+          },
+          fontFamily: {
+            'display': ['"Big Shoulders Display"', 'sans-serif'],
+            'body': ['"Instrument Sans"', 'sans-serif'],
+            'mono': ['"Space Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-hero': ['80px', { lineHeight: '72px', letterSpacing: '-0.01em', fontWeight: '900' }],
+            'display-hero-mobile': ['52px', { lineHeight: '48px', letterSpacing: '-0.01em', fontWeight: '900' }],
+            'headline-panel': ['32px', { lineHeight: '32px', letterSpacing: '0.01em', fontWeight: '900' }],
+            'title-card': ['22px', { lineHeight: '24px', letterSpacing: '0.01em', fontWeight: '800' }],
+            'body-lead': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+            'body-sm': ['13px', { lineHeight: '19px', fontWeight: '400' }],
+            'label-md': ['14px', { lineHeight: '18px', fontWeight: '600' }],
+            'label-xs': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+            'mono-md': ['13px', { lineHeight: '18px', fontWeight: '700' }],
+            'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+          },
+          borderRadius: {
+            'sm': '8px',
+            'md': '14px',
+            'lg': '20px',
+            'xl': '26px',
+            'full': '9999px',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style data-stitch-original-css="bdd2b0a407736c3b===../../uploads/luces-gamer-022c26.jpg">
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .bg-hex-canvas {
+      background-image: linear-gradient(135deg, rgba(9, 11, 17, 0.72) 0%, rgba(9, 11, 17, 0.84) 55%, rgba(12, 16, 28, 0.76) 100%), url('https://lh3.googleusercontent.com/aida/ALJJyrCbb5f7da9KI7JDdQrzDnPdrZ-FGz5LwE8-39XfdNcDQHEBtKZhxjzL6JQHzRyCQNf_N90BG_yJ1VnYnsxrrLvRPtvEGK-c4TMq2HmwpKAJgFE3VoaqyDpNqf-bmtEQeGvjm8b8wKHZ7oYu8Uinrk_zkXWzEPN030JPdRNucB9Rl9bmExoQj827Y0gowzu3pAsbUqnh0m4QW3wtSqPy8jxBk7kotZI2uC5ULR8tGcNtO1C9Pe2jUxinixw');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+    .glass-panel {
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.14) 0%, rgba(16, 19, 30, 0.72) 38%, rgba(18, 22, 36, 0.74) 68%, rgba(168, 85, 247, 0.16) 100%);
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 1px 0 0 rgba(255, 255, 255, 0.12), 0 28px 56px rgba(0, 0, 0, 0.58);
+    }
+    .glass-orb-mint {
+      background: radial-gradient(circle at 35% 35%, rgba(167, 243, 208, 0.75) 0%, rgba(52, 211, 153, 0.42) 45%, rgba(9, 11, 17, 0.1) 80%);
+      box-shadow: inset -6px -8px 20px rgba(9, 11, 17, 0.6), 0 0 36px rgba(52, 211, 153, 0.25);
+    }
+    .glass-orb-violet {
+      background: radial-gradient(circle at 35% 35%, rgba(56, 189, 248, 0.7) 0%, rgba(168, 85, 247, 0.45) 50%, rgba(9, 11, 17, 0.1) 82%);
+      box-shadow: inset -8px -10px 24px rgba(9, 11, 17, 0.65), 0 0 42px rgba(168, 85, 247, 0.28);
+    }
+    .glass-subcard {
+      background: rgba(24, 28, 44, 0.58);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+    .glass-phone-frame {
+      background: linear-gradient(165deg, rgba(56, 189, 248, 0.18) 0%, rgba(18, 22, 36, 0.82) 45%, rgba(168, 85, 247, 0.18) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 18px 38px rgba(0, 0, 0, 0.5), 0 0 32px rgba(59, 130, 246, 0.22);
+    }
+    .workbench-3d-stage {
+      perspective: 1200px;
+    }
+    .workbench-3d-card {
+      transform-style: preserve-3d;
+      transition: transform 220ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .layer-z-1 {
+      transform: translateZ(14px);
+      transform-style: preserve-3d;
+    }
+    .layer-z-2 {
+      transform: translateZ(34px);
+      transform-style: preserve-3d;
+      transition: transform 240ms cubic-bezier(0.2, 0, 0, 1), opacity 180ms ease-out;
+    }
+    .layer-z-2:hover {
+      transform: translateZ(44px);
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .motion-enter {
+      animation: fadeSlideUp 420ms cubic-bezier(0.2, 0, 0, 1) both;
+    }
+    .motion-delay-1 { animation-delay: 80ms; }
+    .motion-delay-2 { animation-delay: 160ms; }
+    .sim-swap {
+      opacity: 0.72;
+      transform: translateZ(26px) scale(0.99);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .motion-enter { animation: none; }
+      .workbench-3d-card, .layer-z-2 { transition: none; transform: none !important; }
+    }
+    .hyper-island {
+      background: rgba(12, 15, 24, 0.74);
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 16px 40px rgba(0, 0, 0, 0.55), 0 0 28px rgba(52, 211, 153, 0.12);
+      transition: transform 220ms cubic-bezier(0.2, 0, 0, 1), box-shadow 220ms ease-out;
+    }
+    .hyper-island:hover {
+      transform: translateY(-1px) scale(1.01);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 20px 44px rgba(0, 0, 0, 0.62), 0 0 36px rgba(52, 211, 153, 0.2);
+    }
+    .hero-green-glass {
+      color: #A7F3D0;
+      text-shadow: 0 2px 14px rgba(16, 185, 129, 0.5), 0 12px 36px rgba(52, 211, 153, 0.35), 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    .interactive-mesh-layer {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 10;
+      pointer-events: none;
+    }
+    .hud-edge {
+      position: relative;
+    }
+    .hud-edge::after {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      pointer-events: none;
+      border-radius: inherit;
+      background:
+        linear-gradient(to right, #38BDF8 2px, transparent 2px) 0 0 / 18px 18px no-repeat,
+        linear-gradient(to bottom, #38BDF8 2px, transparent 2px) 0 0 / 18px 18px no-repeat,
+        linear-gradient(to left, #34D399 2px, transparent 2px) 100% 0 / 18px 18px no-repeat,
+        linear-gradient(to bottom, #34D399 2px, transparent 2px) 100% 0 / 18px 18px no-repeat,
+        linear-gradient(to right, #34D399 2px, transparent 2px) 0 100% / 18px 18px no-repeat,
+        linear-gradient(to top, #34D399 2px, transparent 2px) 0 100% / 18px 18px no-repeat,
+        linear-gradient(to left, #38BDF8 2px, transparent 2px) 100% 100% / 18px 18px no-repeat,
+        linear-gradient(to top, #38BDF8 2px, transparent 2px) 100% 100% / 18px 18px no-repeat;
+      filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.45));
+    }
+    .hud-edge-sm {
+      position: relative;
+    }
+    .hud-edge-sm::after {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      pointer-events: none;
+      border-radius: inherit;
+      background:
+        linear-gradient(to right, #38BDF8 1.5px, transparent 1.5px) 0 0 / 10px 10px no-repeat,
+        linear-gradient(to bottom, #38BDF8 1.5px, transparent 1.5px) 0 0 / 10px 10px no-repeat,
+        linear-gradient(to left, #34D399 1.5px, transparent 1.5px) 100% 0 / 10px 10px no-repeat,
+        linear-gradient(to bottom, #34D399 1.5px, transparent 1.5px) 100% 0 / 10px 10px no-repeat,
+        linear-gradient(to right, #34D399 1.5px, transparent 1.5px) 0 100% / 10px 10px no-repeat,
+        linear-gradient(to top, #34D399 1.5px, transparent 1.5px) 0 100% / 10px 10px no-repeat,
+        linear-gradient(to left, #38BDF8 1.5px, transparent 1.5px) 100% 100% / 10px 10px no-repeat,
+        linear-gradient(to top, #38BDF8 1.5px, transparent 1.5px) 100% 100% / 10px 10px no-repeat;
+    }
+    dialog::backdrop {
+      background: rgba(6, 8, 14, 0.72);
+      backdrop-filter: blur(8px);
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-ink-primary font-body antialiased">
+  <div class="relative min-h-screen bg-hex-canvas flex flex-col overflow-x-hidden">
+    <!-- Middle Interactive 3D Particle Mesh Layer (between hex background and foreground UI) -->
+    <canvas id="particle-mesh-layer" class="interactive-mesh-layer" aria-hidden="true"></canvas>
+
+    <!-- Floating Hyper Island Navigation Bar -->
+    <header class="w-full px-6 pt-5 flex justify-center sticky top-0 z-40">
+      <div class="hyper-island rounded-full px-5 py-2.5 flex items-center justify-between gap-6 lg:gap-8">
+        <!-- Official Duo Link Brand Logo -->
+        <a href="#workbench" class="flex items-center gap-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint-signal rounded-full">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDPZpYW0yW0zZRlDqpJTUiJTG1ISRwyQuceX46p7IA_3LY0afN3sio2J9IrTjbOIyIQAnv7NDBJe5anFXslES-uPV1Prgk4El5pdpzVCnoKhVTww2A08EeSJ3WvTiLTQdjapmGEA87fnYVb9soV9Y7VDnlC_giRi7ja-YzWbhzwE7sStD9uVBVB9j7OrvG6fLn-3qw5v7S-EfsGMpu9n0n72AMTeR1YPz0ON3eivHejHD4F0n5XFmUlZdnV" alt="Duo Link — One link. The right destination." class="h-8 w-auto object-contain" data-stitch-original-src="14dc0cc5f6812c08===../../uploads/logo-756c44.png">
+        </a>
+
+        <!-- Centered Clean Nav Links -->
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-6">
+          <a href="#workbench" class="relative py-1 font-body text-label-md text-mint-signal border-b-2 border-mint-signal">Sandbox</a>
+          <a href="#presets" class="py-1 font-body text-label-md text-ink-muted hover:text-ink-primary transition-colors">Presets</a>
+          <a href="#telemetry" class="py-1 font-body text-label-md text-ink-muted hover:text-ink-primary transition-colors">Telemetry</a>
+        </nav>
+
+        <!-- Right Guest Status & Optional Sign-In -->
+        <div class="flex items-center gap-2.5">
+          <span id="header-auth-status" class="hidden sm:inline-flex items-center gap-1.5 rounded-full glass-subcard px-3 py-1 font-body text-label-xs text-ink-secondary">
+            <span class="w-1.5 h-1.5 rounded-full bg-mint-signal" aria-hidden="true"></span>
+            Guest
+          </span>
+          <button id="header-signin-btn" type="button" class="inline-flex items-center gap-2 rounded-full bg-pill-light text-pill-dark px-3.5 py-1.5 font-body text-label-xs hover:opacity-95 transition-opacity focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint-signal">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-8.97z"></path>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"></path>
+              <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"></path>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"></path>
+            </svg>
+            <span>Sign in</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Asymmetric Hero + 3D Layered Glassmorphism Workbench -->
+    <main class="relative z-20 flex-1 w-full max-w-[1280px] mx-auto px-8 pt-10 pb-24 flex flex-col justify-center">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+        <!-- Left Column: Hero Pitch + Dual Pill CTAs + Bottom-Left Telemetry Widgets -->
+        <section class="lg:col-span-5 flex flex-col gap-8 motion-enter">
+          <div class="flex flex-col gap-4">
+            <span class="font-body text-label-md text-mint-signal tracking-wide">
+              Smart app routing • Zero upfront login
+            </span>
+
+            <h1 class="font-display uppercase text-display-hero-mobile lg:text-display-hero hero-green-glass text-balance">
+              One link. Every app store.
+            </h1>
+
+            <p class="font-body text-body-lead text-ink-secondary text-pretty max-w-prose">
+              Share a single URL everywhere. Test <span class="text-mint-signal font-semibold">instant native store routing</span> across iOS, Android, and desktop right here before creating an account.
+            </p>
+          </div>
+
+          <!-- Dual Pill CTAs (Solid White Pill + Dark Glass Pill) -->
+          <div class="flex flex-wrap items-center gap-3">
+            <button id="hero-publish-btn" type="button" class="inline-flex items-center justify-center gap-2 rounded-full bg-pill-light text-pill-dark px-6 py-3 font-body text-label-md hover:opacity-95 transition-opacity focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-cyan">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">rocket_launch</span>
+              <span>Publish &amp; copy link</span>
+            </button>
+            <button id="hero-cycle-btn" type="button" class="hud-edge-sm inline-flex items-center justify-center gap-2 rounded-full glass-subcard px-6 py-3 font-body text-label-md text-ink-primary hover:border-glass-border-bright transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-cyan">
+              <span>Cycle studio presets</span>
+            </button>
+          </div>
+
+          <!-- Bottom-Left Live Telemetry Widgets (Bar Chart + Circular Ring) -->
+          <div id="telemetry" class="grid grid-cols-2 gap-4 pt-2 motion-enter motion-delay-1">
+            <!-- Mini Bar Chart Glass Card -->
+            <div class="hud-edge-sm glass-subcard rounded-md p-4 flex flex-col gap-3 hover:border-glass-border-bright transition-colors">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-label-xs text-ink-secondary">Store split</span>
+                <span class="font-mono text-mono-sm text-mint-signal">Live</span>
+              </div>
+              <div class="flex items-end gap-2 h-12 pt-1" aria-hidden="true">
+                <div class="flex-1 bg-neon-blue/30 rounded-t h-5"></div>
+                <div class="flex-1 bg-neon-cyan/50 rounded-t h-8"></div>
+                <div class="flex-1 bg-mint-signal rounded-t h-11"></div>
+                <div class="flex-1 bg-neon-violet/70 rounded-t h-9"></div>
+                <div class="flex-1 bg-neon-blue/60 rounded-t h-6"></div>
+              </div>
+              <div class="flex items-center justify-between font-mono text-mono-sm text-ink-muted tabular-nums">
+                <span>54% iOS</span>
+                <span>39% Play</span>
+              </div>
+            </div>
+
+            <!-- Circular Progress Ring Glass Card -->
+            <div class="hud-edge-sm glass-subcard rounded-md p-4 flex items-center justify-between gap-3 hover:border-glass-border-bright transition-colors">
+              <div class="flex flex-col gap-1">
+                <span class="font-body text-label-xs text-ink-secondary">Edge latency</span>
+                <span class="font-display uppercase text-headline-panel text-ink-primary tabular-nums">110ms</span>
+                <span class="font-body text-label-xs text-ink-muted">Direct route</span>
+              </div>
+              <div class="relative w-14 h-14 flex items-center justify-center shrink-0">
+                <svg class="w-14 h-14 -rotate-90" viewBox="0 0 48 48" aria-hidden="true">
+                  <circle cx="24" cy="24" r="19" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="5"></circle>
+                  <circle cx="24" cy="24" r="19" fill="none" stroke="#34D399" stroke-width="5" stroke-dasharray="119.4" stroke-dashoffset="22" stroke-linecap="round"></circle>
+                </svg>
+                <span class="absolute font-mono text-mono-sm text-ink-primary tabular-nums">98%</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Column: 3D Layered Frosted Glassmorphism Workbench & Glowing Device Showcase -->
+        <section id="workbench" class="relative lg:col-span-7 workbench-3d-stage motion-enter motion-delay-2">
+          <!-- Frosted-glass refraction orbs behind card edges (inspired by glass-morphism-aesthetic-8k) -->
+          <div class="glass-orb-mint w-36 h-36 rounded-full absolute -top-8 -left-8 pointer-events-none opacity-80" aria-hidden="true"></div>
+          <div class="glass-orb-violet w-44 h-44 rounded-full absolute -bottom-10 -right-8 pointer-events-none opacity-80" aria-hidden="true"></div>
+
+          <div id="workbench-3d" class="hud-edge workbench-3d-card glass-panel rounded-xl p-6 flex flex-col gap-5">
+
+            <!-- Workbench Header & Preset Pills -->
+            <div class="layer-z-1 flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-glass-border">
+              <div class="flex items-center gap-3">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD61mQ9zoi_zbrfmoiODeo60gZAGh-UQU2yxO6oLGmA4WvHnqjYcvL9HCc1xywbVbR5ya66_KZoKtfrSXoWyGOKTM2xz-m24pF7kb88COcmQ35yCjv-Y-t9CBLikAU92mwxFeeQqXlXgvJV27iFmHAzwx_GRHMSUe-b-TqLRosZOavhB8GadbA7dBIYFmspH-CNHxCI3zsBkeNaxRb94zMXyREXmMkeVuVFXprlPWukJ6XufUGTdskOl8ig" alt="Duo Link app icon" class="w-10 h-10 rounded-sm object-cover border border-glass-border-bright" data-stitch-original-src="b08fbd6b5246d847===../../uploads/favicon-ce0653.png">
+                <div class="flex flex-col gap-0.5">
+                  <h2 class="font-display uppercase text-headline-panel text-ink-primary">Interactive Link Builder</h2>
+                  <p class="font-body text-body-sm text-ink-muted">Edit any field or switch presets to test device routing.</p>
+                </div>
+              </div>
+              <div class="hud-edge-sm inline-flex items-center gap-2 rounded-full glass-input border border-glass-border px-3.5 py-1.5">
+                <span class="material-symbols-outlined text-[16px] text-neon-cyan" aria-hidden="true">link</span>
+                <span id="live-slug-badge" class="font-mono text-mono-md text-ink-primary">duolink.to/starfall</span>
+              </div>
+            </div>
+
+            <!-- Studio Preset Selector Pills -->
+            <div id="presets" class="flex flex-wrap items-center gap-2">
+              <span class="font-body text-label-xs text-ink-muted mr-1">Presets:</span>
+              <button type="button" data-preset="starfall" class="preset-pill rounded-full bg-pill-light text-pill-dark px-3.5 py-1.5 font-body text-label-xs transition-colors">
+                Starfall Tactics
+              </button>
+              <button type="button" data-preset="pixel" class="preset-pill rounded-full glass-subcard text-ink-secondary px-3.5 py-1.5 font-body text-label-xs hover:text-ink-primary transition-colors">
+                Pixel Drift
+              </button>
+              <button type="button" data-preset="lumen" class="preset-pill rounded-full glass-subcard text-ink-secondary px-3.5 py-1.5 font-body text-label-xs hover:text-ink-primary transition-colors">
+                Lumen Notes
+              </button>
+            </div>
+
+            <!-- Dark Glass Inputs with HUD Edge Brackets & Live Validation -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              <label class="flex flex-col gap-1.5 md:col-span-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-body text-label-xs text-ink-secondary">Custom Duo Link slug</span>
+                  <span id="slug-status-badge" class="inline-flex items-center gap-1 font-mono text-mono-sm text-mint-signal">
+                    <span class="w-1.5 h-1.5 rounded-full bg-mint-signal" aria-hidden="true"></span>
+                    Available
+                  </span>
+                </div>
+                <div id="slug-input-wrap" class="hud-edge-sm flex items-center rounded-sm bg-glass-input border border-glass-border focus-within:border-neon-cyan">
+                  <span class="px-3.5 py-2.5 font-mono text-mono-sm text-ink-muted border-r border-glass-border select-none">duolink.to/</span>
+                  <input id="input-slug" type="text" value="starfall" placeholder="your-app" class="w-full border-0 bg-transparent px-3.5 py-2.5 font-mono text-mono-sm text-ink-primary placeholder:text-ink-muted focus:ring-0">
+                </div>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-body text-label-xs text-ink-secondary">Apple App Store URL</span>
+                <div class="hud-edge-sm relative flex items-center rounded-sm">
+                  <span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-[18px] text-ink-muted pointer-events-none">phone_iphone</span>
+                  <input id="input-ios" type="url" value="https://apps.apple.com/app/starfall-tactics/id984120" inputmode="url" class="w-full rounded-sm bg-glass-input border border-glass-border pl-9 pr-3.5 py-2.5 font-mono text-mono-sm text-ink-primary placeholder:text-ink-muted focus:border-neon-cyan focus:ring-0">
+                </div>
+                <span id="ios-url-feedback" class="font-mono text-mono-sm text-mint-signal">Valid apps.apple.com route</span>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-body text-label-xs text-ink-secondary">Google Play URL</span>
+                <div class="hud-edge-sm relative flex items-center rounded-sm">
+                  <span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-[18px] text-ink-muted pointer-events-none">android</span>
+                  <input id="input-android" type="url" value="https://play.google.com/store/apps/details?id=com.starfall.tactics" inputmode="url" class="w-full rounded-sm bg-glass-input border border-glass-border pl-9 pr-3.5 py-2.5 font-mono text-mono-sm text-ink-primary placeholder:text-ink-muted focus:border-neon-cyan focus:ring-0">
+                </div>
+                <span id="android-url-feedback" class="font-mono text-mono-sm text-mint-signal">Valid play.google.com route</span>
+              </label>
+            </div>
+
+            <!-- Glowing 3D Layered Glass Device Simulator -->
+            <div id="sim-card-3d" class="hud-edge layer-z-2 glass-phone-frame rounded-lg p-5 flex flex-col gap-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <span class="font-display uppercase text-title-card text-ink-primary">Live visitor simulation</span>
+                <div class="inline-flex rounded-full bg-glass-input border border-glass-border p-1 gap-1" role="tablist" aria-label="Visitor device simulator">
+                  <button type="button" role="tab" aria-selected="true" data-device="ios" class="device-tab inline-flex items-center gap-1.5 rounded-full bg-pill-light text-pill-dark px-3.5 py-1 font-body text-label-xs transition-colors">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">phone_iphone</span>
+                    <span>iOS</span>
+                  </button>
+                  <button type="button" role="tab" aria-selected="false" data-device="android" class="device-tab inline-flex items-center gap-1.5 rounded-full bg-transparent text-ink-secondary px-3.5 py-1 font-body text-label-xs hover:text-ink-primary transition-colors">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">android</span>
+                    <span>Android</span>
+                  </button>
+                  <button type="button" role="tab" aria-selected="false" data-device="desktop" class="device-tab inline-flex items-center gap-1.5 rounded-full bg-transparent text-ink-secondary px-3.5 py-1 font-body text-label-xs hover:text-ink-primary transition-colors">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">desktop_windows</span>
+                    <span>Desktop</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="hud-edge-sm glass-subcard rounded-md p-4 flex items-start gap-4">
+                <div class="w-11 h-11 rounded-sm bg-glass-input border border-glass-border-bright flex items-center justify-center text-neon-cyan shrink-0">
+                  <span id="sim-icon" class="material-symbols-outlined text-[24px]" aria-hidden="true">phone_iphone</span>
+                </div>
+                <div class="flex flex-col gap-1 min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span id="sim-os-badge" class="rounded-full bg-mint-bg text-mint-signal px-2.5 py-0.5 font-body text-label-xs">iOS 18 • Direct Store Redirect</span>
+                    <span class="font-mono text-mono-sm text-ink-muted tabular-nums">~110ms</span>
+                  </div>
+                  <h3 id="sim-title" class="font-display uppercase text-title-card text-ink-primary">Opens Apple App Store automatically</h3>
+                  <p id="sim-url" class="font-mono text-mono-sm text-neon-cyan break-all">https://apps.apple.com/app/starfall-tactics/id984120</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Footer Gated Actions -->
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+              <span class="font-body text-body-sm text-ink-muted">Explore freely. Google sign-in triggers only when publishing.</span>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <button id="save-draft-btn" type="button" class="rounded-full glass-subcard px-4 py-2 font-body text-label-md text-ink-primary hover:border-glass-border-bright transition-colors">
+                  Save to workspace
+                </button>
+                <button id="publish-btn" type="button" class="inline-flex items-center gap-2 rounded-full bg-pill-light text-pill-dark px-5 py-2 font-body text-label-md hover:opacity-95 transition-opacity">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">rocket_launch</span>
+                  <span>Publish &amp; copy</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Confirmation Toast (hidden by default) -->
+    <div id="publish-toast" hidden class="fixed bottom-6 right-6 z-50 glass-panel rounded-md px-5 py-3.5 flex items-center gap-3 border border-glass-border-bright">
+      <span class="material-symbols-outlined text-[22px] text-mint-signal" aria-hidden="true">check_circle</span>
+      <div class="flex flex-col">
+        <span class="font-body text-label-md text-ink-primary">Published &amp; copied!</span>
+        <span id="toast-desc" class="font-mono text-mono-sm text-neon-cyan">duolink.to/starfall is live</span>
+      </div>
+    </div>
+
+    <!-- Just-in-Time Google Sign-In Glass Modal -->
+    <dialog id="google-auth-modal" aria-labelledby="modal-glass-title" aria-describedby="modal-glass-desc modal-glass-body" class="hud-edge glass-panel rounded-lg p-6 w-full max-w-md text-ink-primary m-auto">
+      <header class="flex items-start justify-between gap-4 mb-4">
+        <div class="flex flex-col gap-1">
+          <h2 id="modal-glass-title" class="font-display uppercase text-headline-panel text-ink-primary">Sign in with Google to publish</h2>
+          <p id="modal-glass-desc" class="font-body text-body-sm text-ink-muted">Your Duo Link draft is ready to go live.</p>
+        </div>
+        <button id="modal-close-btn" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center rounded-full glass-subcard p-1.5 text-ink-secondary hover:text-ink-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <div id="modal-glass-body" class="flex flex-col gap-4 mb-6">
+        <div class="rounded-sm bg-glass-input border border-glass-border px-4 py-3 flex items-center justify-between gap-2">
+          <span class="font-body text-label-xs text-ink-muted">Draft slug</span>
+          <span id="modal-draft-slug" class="font-mono text-mono-md text-neon-cyan">duolink.to/starfall</span>
+        </div>
+        <p class="font-body text-body-sm text-ink-secondary">
+          Sign in once with Google to claim this slug, copy your live link, and unlock iOS vs. Android click analytics.
+        </p>
+      </div>
+
+      <footer class="flex flex-wrap items-center justify-end gap-2.5">
+        <button id="modal-keep-exploring-btn" type="button" class="rounded-full glass-subcard px-4 py-2 font-body text-label-md text-ink-primary hover:border-glass-border-bright">
+          Keep exploring
+        </button>
+        <button id="modal-google-continue-btn" type="button" class="inline-flex items-center gap-2 rounded-full bg-pill-light text-pill-dark px-5 py-2 font-body text-label-md hover:opacity-95">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-8.97z"></path>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"></path>
+            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"></path>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"></path>
+          </svg>
+          <span>Continue with Google</span>
+        </button>
+      </footer>
+    </dialog>
+
+  </div>
+
+  <script>
+    (function () {
+      const presetOrder = ['starfall', 'pixel', 'lumen'];
+      const presets = {
+        starfall: {
+          slug: 'starfall',
+          ios: 'https://apps.apple.com/app/starfall-tactics/id984120',
+          android: 'https://play.google.com/store/apps/details?id=com.starfall.tactics'
+        },
+        pixel: {
+          slug: 'pixel-drift',
+          ios: 'https://apps.apple.com/app/pixel-drift-arcade/id551902',
+          android: 'https://play.google.com/store/apps/details?id=io.pixeldrift.racer'
+        },
+        lumen: {
+          slug: 'lumen',
+          ios: 'https://apps.apple.com/app/lumen-notes/id774011',
+          android: 'https://play.google.com/store/apps/details?id=app.lumennotes.md'
+        }
+      };
+
+      let activePresetIndex = 0;
+      let activeDevice = 'ios';
+      let isSignedIn = false;
+
+      const slugInput = document.getElementById('input-slug');
+      const iosInput = document.getElementById('input-ios');
+      const androidInput = document.getElementById('input-android');
+      const liveSlugBadge = document.getElementById('live-slug-badge');
+      const modalDraftSlug = document.getElementById('modal-draft-slug');
+
+      const simIcon = document.getElementById('sim-icon');
+      const simOsBadge = document.getElementById('sim-os-badge');
+      const simTitle = document.getElementById('sim-title');
+      const simUrl = document.getElementById('sim-url');
+
+      const modal = document.getElementById('google-auth-modal');
+      const toast = document.getElementById('publish-toast');
+      const toastDesc = document.getElementById('toast-desc');
+
+      function cleanSlug() {
+        return (slugInput.value || 'your-app').trim().replace(/[^a-zA-Z0-9-_]/g, '-').toLowerCase();
+      }
+
+      function updateSimulator() {
+        const slug = cleanSlug();
+        liveSlugBadge.textContent = 'duolink.to/' + slug;
+        modalDraftSlug.textContent = 'duolink.to/' + slug;
+
+        if (activeDevice === 'ios') {
+          simIcon.textContent = 'phone_iphone';
+          simOsBadge.textContent = 'iOS 18 • Direct Store Redirect';
+          simTitle.textContent = 'Opens Apple App Store automatically';
+          simUrl.textContent = iosInput.value || 'https://apps.apple.com/';
+        } else if (activeDevice === 'android') {
+          simIcon.textContent = 'android';
+          simOsBadge.textContent = 'Android 15 • Direct Play Redirect';
+          simTitle.textContent = 'Opens Google Play Store automatically';
+          simUrl.textContent = androidInput.value || 'https://play.google.com/';
+        } else {
+          simIcon.textContent = 'qr_code_2';
+          simOsBadge.textContent = 'Desktop • Landing + QR Fallback';
+          simTitle.textContent = 'Shows smart QR code & both store buttons';
+          simUrl.textContent = 'https://duolink.to/' + slug + '?view=desktop';
+        }
+      }
+
+      function applyPreset(key) {
+        const data = presets[key];
+        if (!data) return;
+        activePresetIndex = presetOrder.indexOf(key);
+        slugInput.value = data.slug;
+        iosInput.value = data.ios;
+        androidInput.value = data.android;
+
+        document.querySelectorAll('.preset-pill').forEach(function (pill) {
+          if (pill.getAttribute('data-preset') === key) {
+            pill.classList.remove('glass-subcard', 'text-ink-secondary');
+            pill.classList.add('bg-pill-light', 'text-pill-dark');
+          } else {
+            pill.classList.remove('bg-pill-light', 'text-pill-dark');
+            pill.classList.add('glass-subcard', 'text-ink-secondary');
+          }
+        });
+        updateSimulator();
+      }
+
+      document.querySelectorAll('.preset-pill').forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          applyPreset(pill.getAttribute('data-preset'));
+        });
+      });
+
+      document.getElementById('hero-cycle-btn').addEventListener('click', function () {
+        const nextKey = presetOrder[(activePresetIndex + 1) % presetOrder.length];
+        applyPreset(nextKey);
+      });
+
+      document.querySelectorAll('.device-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          activeDevice = tab.getAttribute('data-device');
+          document.querySelectorAll('.device-tab').forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.classList.remove('bg-pill-light', 'text-pill-dark');
+            t.classList.add('bg-transparent', 'text-ink-secondary');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.remove('bg-transparent', 'text-ink-secondary');
+          tab.classList.add('bg-pill-light', 'text-pill-dark');
+          updateSimulator();
+        });
+      });
+
+      const reservedSlugs = ['app', 'admin', 'google', 'apple', 'test'];
+      const slugStatusBadge = document.getElementById('slug-status-badge');
+      const iosUrlFeedback = document.getElementById('ios-url-feedback');
+      const androidUrlFeedback = document.getElementById('android-url-feedback');
+
+      function validateForm() {
+        const slug = cleanSlug();
+        const isTaken = reservedSlugs.indexOf(slug) !== -1 || slug.length < 2;
+        if (slugStatusBadge) {
+          slugStatusBadge.className = isTaken
+            ? 'inline-flex items-center gap-1 font-mono text-mono-sm text-rose-400'
+            : 'inline-flex items-center gap-1 font-mono text-mono-sm text-mint-signal';
+          slugStatusBadge.innerHTML = isTaken
+            ? '<span class="w-1.5 h-1.5 rounded-full bg-rose-400" aria-hidden="true"></span>Taken — try another'
+            : '<span class="w-1.5 h-1.5 rounded-full bg-mint-signal" aria-hidden="true"></span>Available';
+        }
+
+        const iosOk = /^https:\/\/(apps\.apple\.com|itunes\.apple\.com)\//i.test(iosInput.value.trim());
+        if (iosUrlFeedback) {
+          iosUrlFeedback.textContent = iosOk ? 'Valid apps.apple.com route' : 'Use an https://apps.apple.com/... URL';
+          iosUrlFeedback.className = iosOk ? 'font-mono text-mono-sm text-mint-signal' : 'font-mono text-mono-sm text-amber-300';
+        }
+
+        const androidOk = /^https:\/\/play\.google\.com\/store\/apps\//i.test(androidInput.value.trim());
+        if (androidUrlFeedback) {
+          androidUrlFeedback.textContent = androidOk ? 'Valid play.google.com route' : 'Use an https://play.google.com/store/apps/... URL';
+          androidUrlFeedback.className = androidOk ? 'font-mono text-mono-sm text-mint-signal' : 'font-mono text-mono-sm text-amber-300';
+        }
+      }
+
+      [slugInput, iosInput, androidInput].forEach(function (input) {
+        input.addEventListener('input', function () {
+          updateSimulator();
+          validateForm();
+        });
+      });
+
+      function showPublishedToast() {
+        toastDesc.textContent = 'duolink.to/' + cleanSlug() + ' is live';
+        toast.hidden = false;
+        setTimeout(function () {
+          toast.hidden = true;
+        }, 3500);
+      }
+
+      function handleGatedAction() {
+        if (isSignedIn) {
+          showPublishedToast();
+        } else {
+          modal.showModal();
+        }
+      }
+
+      document.getElementById('publish-btn').addEventListener('click', handleGatedAction);
+      document.getElementById('hero-publish-btn').addEventListener('click', handleGatedAction);
+      document.getElementById('save-draft-btn').addEventListener('click', handleGatedAction);
+      document.getElementById('header-signin-btn').addEventListener('click', function () {
+        modal.showModal();
+      });
+
+      document.getElementById('modal-close-btn').addEventListener('click', function () {
+        modal.close();
+      });
+      document.getElementById('modal-keep-exploring-btn').addEventListener('click', function () {
+        modal.close();
+      });
+      document.getElementById('modal-google-continue-btn').addEventListener('click', function () {
+        isSignedIn = true;
+        modal.close();
+        document.getElementById('header-auth-status').textContent = 'Signed in via Google';
+        document.getElementById('header-signin-btn').querySelector('span').textContent = 'Studio account';
+        showPublishedToast();
+      });
+
+      // 3D layered pointer tilt on workbench
+      const workbenchStage = document.getElementById('workbench');
+      const workbenchCard = document.getElementById('workbench-3d');
+      const simCard3d = document.getElementById('sim-card-3d');
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (workbenchStage && workbenchCard && !prefersReducedMotion) {
+        workbenchStage.addEventListener('mousemove', function (e) {
+          const rect = workbenchStage.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          const rotateY = (x * 6).toFixed(2);
+          const rotateX = (-y * 6).toFixed(2);
+          workbenchCard.style.transform = 'rotateX(' + rotateX + 'deg) rotateY(' + rotateY + 'deg)';
+        });
+        workbenchStage.addEventListener('mouseleave', function () {
+          workbenchCard.style.transform = 'rotateX(0deg) rotateY(0deg)';
+        });
+      }
+
+      document.querySelectorAll('.device-tab, .preset-pill, #hero-cycle-btn').forEach(function (el) {
+        el.addEventListener('click', function () {
+          if (!simCard3d || prefersReducedMotion) return;
+          simCard3d.classList.add('sim-swap');
+          setTimeout(function () {
+            simCard3d.classList.remove('sim-swap');
+          }, 150);
+        });
+      });
+
+      // Middle-layer interactive 3D dotted particle mesh (mouse-dispatched)
+      const meshCanvas = document.getElementById('particle-mesh-layer');
+      if (meshCanvas && meshCanvas.getContext) {
+        const ctx = meshCanvas.getContext('2d');
+        let width = 0;
+        let height = 0;
+        let mouseX = 0.5;
+        let mouseY = 0.5;
+        let targetX = 0.5;
+        let targetY = 0.5;
+        let time = 0;
+
+        function resizeMesh() {
+          width = meshCanvas.width = window.innerWidth;
+          height = meshCanvas.height = window.innerHeight;
+        }
+        resizeMesh();
+        window.addEventListener('resize', resizeMesh);
+
+        if (!prefersReducedMotion) {
+          window.addEventListener('mousemove', function (e) {
+            targetX = e.clientX / Math.max(1, width);
+            targetY = e.clientY / Math.max(1, height);
+          });
+        }
+
+        function drawParticleMesh() {
+          mouseX += (targetX - mouseX) * 0.08;
+          mouseY += (targetY - mouseY) * 0.08;
+          ctx.clearRect(0, 0, width, height);
+
+          const cx = width * 0.48 + (mouseX - 0.5) * 48;
+          const cy = height * 0.52 + (mouseY - 0.5) * 36;
+          const radius = Math.min(width, height) * 0.34;
+          const rings = 26;
+          const cols = 38;
+          const rotY = time * 0.35 + (mouseX - 0.5) * 1.4;
+          const rotX = 0.35 + (mouseY - 0.5) * 0.9;
+
+          for (let i = 1; i < rings; i++) {
+            const phi = (i / rings) * Math.PI;
+            for (let j = 0; j < cols; j++) {
+              const theta = (j / cols) * Math.PI * 2;
+              const wave = Math.sin(phi * 4 + time * 1.6) * Math.cos(theta * 3 - time * 1.2) * 0.16;
+              const r = radius * (1 + wave);
+
+              let x = r * Math.sin(phi) * Math.cos(theta);
+              let y = r * Math.cos(phi);
+              let z = r * Math.sin(phi) * Math.sin(theta);
+
+              // Rotate Y
+              const x1 = x * Math.cos(rotY) - z * Math.sin(rotY);
+              const z1 = x * Math.sin(rotY) + z * Math.cos(rotY);
+              // Rotate X
+              const y2 = y * Math.cos(rotX) - z1 * Math.sin(rotX);
+              const z2 = y * Math.sin(rotX) + z1 * Math.cos(rotX);
+
+              const scale = 650 / (650 + z2);
+              const px = cx + x1 * scale;
+              const py = cy + y2 * scale;
+              const depthAlpha = Math.max(0.08, Math.min(0.65, (z2 + radius) / (2 * radius) * 0.6));
+
+              // Cyan-to-violet gradient across vertical angle
+              const t = i / rings;
+              const rCol = Math.round(56 + t * (168 - 56));
+              const gCol = Math.round(189 + t * (85 - 189));
+              const bCol = Math.round(248 + t * (247 - 248));
+
+              ctx.fillStyle = 'rgba(' + rCol + ',' + gCol + ',' + bCol + ',' + depthAlpha.toFixed(2) + ')';
+              ctx.beginPath();
+              ctx.arc(px, py, Math.max(1.1, 2.3 * scale), 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+
+          if (!prefersReducedMotion) {
+            time += 0.016;
+            requestAnimationFrame(drawParticleMesh);
+          }
+        }
+
+        drawParticleMesh();
+      }
+
+      updateSimulator();
+    })();
+  </script>
+
+
+</body></html>

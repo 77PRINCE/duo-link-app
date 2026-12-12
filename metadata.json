@@ -1,0 +1,6 @@
+{
+  "name": "Duo Link",
+  "description": "Smart app-store link router. Share one URL across iOS, Android, and desktop with instant native store routing, live device simulation, and click telemetry.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,371 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme inline {
+  --color-obsidian: #090B11;
+  --color-obsidian-scrim: rgba(9, 11, 17, 0.78);
+  --color-glass-surface: rgba(18, 21, 32, 0.62);
+  --color-glass-elevated: rgba(26, 30, 46, 0.72);
+  --color-glass-input: rgba(10, 12, 20, 0.68);
+  --color-glass-border: rgba(255, 255, 255, 0.14);
+  --color-glass-border-bright: rgba(255, 255, 255, 0.28);
+  --color-ink-primary: #F8FAFC;
+  --color-ink-secondary: #CBD5E1;
+  --color-ink-muted: #94A3B8;
+  --color-neon-blue: #3B82F6;
+  --color-neon-cyan: #38BDF8;
+  --color-neon-violet: #A855F7;
+  --color-mint-signal: #34D399;
+  --color-mint-bg: rgba(52, 211, 153, 0.14);
+  --color-pill-light: #F8FAFC;
+  --color-pill-dark: #090B11;
+
+  --font-display: var(--font-big-shoulders), "Big Shoulders Display", sans-serif;
+  --font-body: var(--font-instrument-sans), "Instrument Sans", sans-serif;
+  --font-mono: var(--font-space-mono), "Space Mono", monospace;
+
+  --text-display-hero: 80px;
+  --text-display-hero--line-height: 72px;
+  --text-display-hero--letter-spacing: -0.01em;
+  --text-display-hero--font-weight: 900;
+
+  --text-display-hero-mobile: 52px;
+  --text-display-hero-mobile--line-height: 48px;
+  --text-display-hero-mobile--letter-spacing: -0.01em;
+  --text-display-hero-mobile--font-weight: 900;
+
+  --text-headline-panel: 32px;
+  --text-headline-panel--line-height: 32px;
+  --text-headline-panel--letter-spacing: 0.01em;
+  --text-headline-panel--font-weight: 900;
+
+  --text-title-card: 22px;
+  --text-title-card--line-height: 24px;
+  --text-title-card--letter-spacing: 0.01em;
+  --text-title-card--font-weight: 800;
+
+  --text-body-lead: 16px;
+  --text-body-lead--line-height: 24px;
+  --text-body-lead--font-weight: 400;
+
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 19px;
+  --text-body-sm--font-weight: 400;
+
+  --text-label-md: 14px;
+  --text-label-md--line-height: 18px;
+  --text-label-md--font-weight: 600;
+
+  --text-label-xs: 12px;
+  --text-label-xs--line-height: 16px;
+  --text-label-xs--font-weight: 600;
+
+  --text-mono-md: 13px;
+  --text-mono-md--line-height: 18px;
+  --text-mono-md--font-weight: 700;
+
+  --text-mono-sm: 12px;
+  --text-mono-sm--line-height: 16px;
+  --text-mono-sm--font-weight: 400;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.bg-hex-canvas {
+  background-color: #090B11;
+  background-image:
+    linear-gradient(135deg, rgba(9, 11, 17, 0.72) 0%, rgba(9, 11, 17, 0.84) 55%, rgba(12, 16, 28, 0.76) 100%),
+    url('https://lh3.googleusercontent.com/aida/ALJJyrCbb5f7da9KI7JDdQrzDnPdrZ-FGz5LwE8-39XfdNcDQHEBtKZhxjzL6JQHzRyCQNf_N90BG_yJ1VnYnsxrrLvRPtvEGK-c4TMq2HmwpKAJgFE3VoaqyDpNqf-bmtEQeGvjm8b8wKHZ7oYu8Uinrk_zkXWzEPN030JPdRNucB9Rl9bmExoQj827Y0gowzu3pAsbUqnh0m4QW3wtSqPy8jxBk7kotZI2uC5ULR8tGcNtO1C9Pe2jUxinixw');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.glass-panel {
+  background: linear-gradient(135deg, rgba(52, 211, 153, 0.14) 0%, rgba(16, 19, 30, 0.72) 38%, rgba(18, 22, 36, 0.74) 68%, rgba(168, 85, 247, 0.16) 100%);
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 1px 0 0 rgba(255, 255, 255, 0.12), 0 28px 56px rgba(0, 0, 0, 0.58);
+}
+
+.glass-orb-mint {
+  background: radial-gradient(circle at 35% 35%, rgba(167, 243, 208, 0.75) 0%, rgba(52, 211, 153, 0.42) 45%, rgba(9, 11, 17, 0.1) 80%);
+  box-shadow: inset -6px -8px 20px rgba(9, 11, 17, 0.6), 0 0 36px rgba(52, 211, 153, 0.25);
+}
+
+.glass-orb-violet {
+  background: radial-gradient(circle at 35% 35%, rgba(56, 189, 248, 0.7) 0%, rgba(168, 85, 247, 0.45) 50%, rgba(9, 11, 17, 0.1) 82%);
+  box-shadow: inset -8px -10px 24px rgba(9, 11, 17, 0.65), 0 0 42px rgba(168, 85, 247, 0.28);
+}
+
+.glass-subcard {
+  background: rgba(24, 28, 44, 0.58);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.glass-phone-frame {
+  background: linear-gradient(165deg, rgba(56, 189, 248, 0.18) 0%, rgba(18, 22, 36, 0.82) 45%, rgba(168, 85, 247, 0.18) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 18px 38px rgba(0, 0, 0, 0.5), 0 0 32px rgba(59, 130, 246, 0.22);
+}
+
+.workbench-3d-stage {
+  perspective: 1200px;
+}
+
+.workbench-3d-card {
+  transform-style: preserve-3d;
+  transition: transform 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.layer-z-1 {
+  transform: translateZ(14px);
+  transform-style: preserve-3d;
+}
+
+.layer-z-2 {
+  transform: translateZ(34px);
+  transform-style: preserve-3d;
+  transition: transform 240ms cubic-bezier(0.2, 0, 0, 1), opacity 180ms ease-out;
+}
+
+.layer-z-2:hover {
+  transform: translateZ(44px);
+}
+
+.sim-swap {
+  opacity: 0.72;
+  transform: translateZ(26px) scale(0.99);
+}
+
+.hyper-island {
+  background: rgba(12, 15, 24, 0.74);
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 16px 40px rgba(0, 0, 0, 0.55), 0 0 28px rgba(52, 211, 153, 0.12);
+  transition: transform 220ms cubic-bezier(0.2, 0, 0, 1), box-shadow 220ms ease-out;
+}
+
+.hyper-island:hover {
+  transform: translateY(-1px) scale(1.005);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 20px 44px rgba(0, 0, 0, 0.62), 0 0 36px rgba(52, 211, 153, 0.2);
+}
+
+.hero-green-glass {
+  color: #A7F3D0;
+  text-shadow: 0 2px 14px rgba(16, 185, 129, 0.5), 0 12px 36px rgba(52, 211, 153, 0.35), 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.interactive-mesh-layer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.hud-edge {
+  position: relative;
+}
+
+.hud-edge::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    linear-gradient(to right, #38BDF8 2px, transparent 2px) 0 0 / 18px 18px no-repeat,
+    linear-gradient(to bottom, #38BDF8 2px, transparent 2px) 0 0 / 18px 18px no-repeat,
+    linear-gradient(to left, #34D399 2px, transparent 2px) 100% 0 / 18px 18px no-repeat,
+    linear-gradient(to bottom, #34D399 2px, transparent 2px) 100% 0 / 18px 18px no-repeat,
+    linear-gradient(to right, #34D399 2px, transparent 2px) 0 100% / 18px 18px no-repeat,
+    linear-gradient(to top, #34D399 2px, transparent 2px) 0 100% / 18px 18px no-repeat,
+    linear-gradient(to left, #38BDF8 2px, transparent 2px) 100% 100% / 18px 18px no-repeat,
+    linear-gradient(to top, #38BDF8 2px, transparent 2px) 100% 100% / 18px 18px no-repeat;
+  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.45));
+}
+
+.hud-edge-sm {
+  position: relative;
+}
+
+.hud-edge-sm::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    linear-gradient(to right, #38BDF8 1.5px, transparent 1.5px) 0 0 / 10px 10px no-repeat,
+    linear-gradient(to bottom, #38BDF8 1.5px, transparent 1.5px) 0 0 / 10px 10px no-repeat,
+    linear-gradient(to left, #34D399 1.5px, transparent 1.5px) 100% 0 / 10px 10px no-repeat,
+    linear-gradient(to bottom, #34D399 1.5px, transparent 1.5px) 100% 0 / 10px 10px no-repeat,
+    linear-gradient(to right, #34D399 1.5px, transparent 1.5px) 0 100% / 10px 10px no-repeat,
+    linear-gradient(to top, #34D399 1.5px, transparent 1.5px) 0 100% / 10px 10px no-repeat,
+    linear-gradient(to left, #38BDF8 1.5px, transparent 1.5px) 100% 100% / 10px 10px no-repeat,
+    linear-gradient(to top, #38BDF8 1.5px, transparent 1.5px) 100% 100% / 10px 10px no-repeat;
+}
+
+.faq-gradient-shell {
+  background:
+    radial-gradient(circle at 12% 10%, rgba(52, 211, 153, 0.16) 0%, transparent 42%),
+    radial-gradient(circle at 88% 18%, rgba(56, 189, 248, 0.16) 0%, transparent 44%),
+    radial-gradient(circle at 52% 100%, rgba(168, 85, 247, 0.18) 0%, transparent 50%),
+    linear-gradient(145deg, rgba(16, 20, 34, 0.82) 0%, rgba(12, 15, 26, 0.86) 55%, rgba(20, 18, 38, 0.82) 100%);
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 24px 54px rgba(0, 0, 0, 0.52);
+}
+
+.faq-pattern-grid {
+  background-image:
+    radial-gradient(rgba(56, 189, 248, 0.18) 1px, transparent 1px),
+    radial-gradient(rgba(52, 211, 153, 0.14) 1px, transparent 1px);
+  background-size: 22px 22px;
+  background-position: 0 0, 11px 11px;
+}
+
+.faq-gradient-heading {
+  background: linear-gradient(95deg, #A7F3D0 0%, #38BDF8 48%, #C084FC 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Obelisk bold 3x-height responsive callout typography */
+.font-obelisk {
+  font-family: "Obelisk", "Oblisk", var(--font-obelisk), var(--font-big-shoulders), sans-serif;
+}
+
+.obelisk-routing-callout {
+  font-family: "Obelisk", "Oblisk", var(--font-obelisk), var(--font-big-shoulders), sans-serif;
+  display: block;
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(2.1rem, 4.3vw, 3.25rem);
+  line-height: 0.98;
+  letter-spacing: 0.02em;
+  color: #6EE7B7;
+  background: linear-gradient(180deg, #ECFEF6 0%, #6EE7B7 45%, #34D399 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 18px rgba(52, 211, 153, 0.35));
+  text-wrap: balance;
+}
+
+/* Layer strictly BETWEEN main hex background (z-0) and interactive particle wave motion (z-10) */
+.top-right-freeze-layer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(62vw, 760px);
+  height: min(56vh, 560px);
+  z-index: 5;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 72% 68% at 96% 4%, rgba(224, 242, 254, 0.44) 0%, rgba(186, 230, 253, 0.28) 22%, rgba(56, 189, 248, 0.14) 46%, transparent 74%),
+    radial-gradient(circle at 86% 12%, rgba(255, 255, 255, 0.32) 0%, rgba(186, 230, 253, 0.12) 26%, transparent 56%),
+    conic-gradient(from 195deg at 100% 0%, rgba(240, 249, 255, 0.24) 0deg, transparent 22deg, rgba(186, 230, 253, 0.22) 44deg, transparent 68deg, rgba(224, 242, 254, 0.2) 95deg, transparent 130deg);
+  -webkit-mask-image: radial-gradient(ellipse 84% 80% at 100% 0%, #000 0%, rgba(0, 0, 0, 0.85) 36%, rgba(0, 0, 0, 0.28) 64%, transparent 88%);
+  mask-image: radial-gradient(ellipse 84% 80% at 100% 0%, #000 0%, rgba(0, 0, 0, 0.85) 36%, rgba(0, 0, 0, 0.28) 64%, transparent 88%);
+}
+
+.top-right-freeze-crystals {
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(132deg, rgba(255, 255, 255, 0.14) 0px, rgba(255, 255, 255, 0.14) 1px, transparent 1px, transparent 16px),
+    repeating-linear-gradient(158deg, rgba(186, 230, 253, 0.16) 0px, rgba(186, 230, 253, 0.16) 1px, transparent 1px, transparent 24px),
+    radial-gradient(rgba(255, 255, 255, 0.45) 1px, transparent 1.5px),
+    radial-gradient(rgba(186, 230, 253, 0.35) 1.2px, transparent 2px);
+  background-size: 100% 100%, 100% 100%, 26px 26px, 42px 42px;
+  background-position: 0 0, 0 0, 4px 6px, 18px 14px;
+  backdrop-filter: blur(6px) saturate(1.15);
+  -webkit-backdrop-filter: blur(6px) saturate(1.15);
+}
+
+/* Realistic delicate snow accumulation settled along the top edge of every glass card */
+.snow-cap-card {
+  position: relative;
+}
+
+.snow-cap-card::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 16px;
+  right: 16px;
+  height: 11px;
+  pointer-events: none;
+  z-index: 30;
+  border-radius: 999px 999px 10px 10px;
+  background:
+    radial-gradient(ellipse 26% 100% at 14% 100%, rgba(248, 252, 255, 0.94) 0%, rgba(224, 242, 254, 0.86) 62%, transparent 72%),
+    radial-gradient(ellipse 32% 110% at 46% 100%, rgba(255, 255, 255, 0.96) 0%, rgba(219, 234, 254, 0.85) 65%, transparent 75%),
+    radial-gradient(ellipse 28% 95% at 82% 100%, rgba(248, 252, 255, 0.92) 0%, rgba(186, 230, 253, 0.82) 60%, transparent 72%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(224, 242, 254, 0.55) 55%, transparent 100%);
+  filter: drop-shadow(0 2px 4px rgba(14, 165, 233, 0.22));
+  opacity: 0.92;
+}
+
+/* Subtle realistic snow frosting on top of buttons */
+.snow-cap-btn {
+  position: relative;
+}
+
+.snow-cap-btn::before {
+  content: "";
+  position: absolute;
+  top: -2.5px;
+  left: 14%;
+  right: 14%;
+  height: 6.5px;
+  pointer-events: none;
+  z-index: 15;
+  border-radius: 999px 999px 6px 6px;
+  background:
+    radial-gradient(ellipse 34% 110% at 24% 100%, rgba(255, 255, 255, 0.96) 0%, rgba(224, 242, 254, 0.86) 66%, transparent 76%),
+    radial-gradient(ellipse 38% 115% at 68% 100%, rgba(248, 252, 255, 0.95) 0%, rgba(186, 230, 253, 0.84) 64%, transparent 76%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, transparent 100%);
+  filter: drop-shadow(0 1px 2px rgba(15, 23, 42, 0.35));
+}
+
+/* Smooth falling snow overlay */
+.snowfall-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 30;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .workbench-3d-card,
+  .layer-z-2 {
+    transition: none;
+    transform: none !important;
+  }
+}

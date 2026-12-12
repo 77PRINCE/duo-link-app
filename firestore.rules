@@ -1,0 +1,262 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Safety Net: Default deny all unmatched paths
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Primitive Global Helpers ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidSlug(slug) {
+      return slug is string && slug.size() >= 2 && slug.size() <= 50 && slug.matches('^[a-z0-9][a-z0-9_\\-]{0,48}[a-z0-9]$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(ownerId) {
+      return isSignedIn() && request.auth.uid == ownerId;
+    }
+
+    // --- Entity Validation Blueprints (Synchronized with firebase-blueprint.json) ---
+    function isValidDuoLink(data, slug) {
+      return data.keys().hasAll([
+          'slug',
+          'appName',
+          'iosUrl',
+          'androidUrl',
+          'fallbackUrl',
+          'status',
+          'ownerId',
+          'ownerName',
+          'iosClicks',
+          'androidClicks',
+          'desktopClicks',
+          'avgLatencyMs',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'slug',
+          'appName',
+          'iosUrl',
+          'androidUrl',
+          'fallbackUrl',
+          'status',
+          'ownerId',
+          'ownerName',
+          'iosClicks',
+          'androidClicks',
+          'desktopClicks',
+          'avgLatencyMs',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        isValidSlug(data.slug) &&
+        data.slug == slug &&
+        data.appName is string && data.appName.size() >= 1 && data.appName.size() <= 80 &&
+        data.iosUrl is string && data.iosUrl.size() >= 24 && data.iosUrl.size() <= 500 &&
+        data.iosUrl.matches('^https://(apps|itunes)\\.apple\\.com/.+$') &&
+        data.androidUrl is string && data.androidUrl.size() >= 36 && data.androidUrl.size() <= 500 &&
+        data.androidUrl.matches('^https://play\\.google\\.com/store/apps/.+$') &&
+        data.fallbackUrl is string && data.fallbackUrl.size() <= 500 &&
+        (data.fallbackUrl == '' || data.fallbackUrl.matches('^https://.+$')) &&
+        data.status in ['draft', 'published'] &&
+        data.ownerId is string && isValidId(data.ownerId) && data.ownerId == request.auth.uid &&
+        data.ownerName is string && data.ownerName.size() >= 1 && data.ownerName.size() <= 100 &&
+        data.iosClicks is int && data.iosClicks >= 0 && data.iosClicks <= 100000000 &&
+        data.androidClicks is int && data.androidClicks >= 0 && data.androidClicks <= 100000000 &&
+        data.desktopClicks is int && data.desktopClicks >= 0 && data.desktopClicks <= 100000000 &&
+        data.avgLatencyMs is int && data.avgLatencyMs >= 1 && data.avgLatencyMs <= 5000 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidClickEvent(data, slug) {
+      return data.keys().hasAll([
+          'slug',
+          'ownerId',
+          'platform',
+          'latencyMs',
+          'targetUrl',
+          'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'slug',
+          'ownerId',
+          'platform',
+          'latencyMs',
+          'targetUrl',
+          'createdAt'
+        ]) &&
+        isValidSlug(data.slug) &&
+        data.slug == slug &&
+        data.ownerId is string && isValidId(data.ownerId) && data.ownerId == request.auth.uid &&
+        data.platform in ['ios', 'android', 'desktop'] &&
+        data.latencyMs is int && data.latencyMs >= 1 && data.latencyMs <= 5000 &&
+        data.targetUrl is string && data.targetUrl.size() >= 1 && data.targetUrl.size() <= 500 &&
+        data.createdAt is timestamp &&
+        data.createdAt == request.time;
+    }
+
+    function isValidContactMessage(data) {
+      return data.keys().hasAll([
+          'ticketId',
+          'ownerId',
+          'senderName',
+          'topic',
+          'message',
+          'status',
+          'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'ticketId',
+          'ownerId',
+          'senderName',
+          'topic',
+          'message',
+          'status',
+          'createdAt'
+        ]) &&
+        data.ticketId is string && data.ticketId.size() >= 4 && data.ticketId.size() <= 24 &&
+        data.ticketId.matches('^DL-[A-Z0-9-]+$') &&
+        data.ownerId is string && isValidId(data.ownerId) && data.ownerId == request.auth.uid &&
+        data.senderName is string && data.senderName.size() >= 1 && data.senderName.size() <= 80 &&
+        data.topic in ['support', 'custom-domain', 'partnership', 'feedback'] &&
+        data.message is string && data.message.size() >= 5 && data.message.size() <= 1500 &&
+        data.status == 'received' &&
+        data.createdAt is timestamp &&
+        data.createdAt == request.time;
+    }
+
+    // --- Collection: /links/{slug} ---
+    match /links/{slug} {
+      // Single-document reads: published links are publicly routable; drafts are owner-only; non-existent slugs allow availability lookup
+      allow get: if isValidSlug(slug) && (
+        resource == null ||
+        existing().status == 'published' ||
+        isOwner(existing().ownerId)
+      );
+
+      // Secure list query: strictly scoped to the authenticated owner's workspace
+      allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+
+      // Create: verified owner claiming an unclaimed slug with zeroed counters and server timestamps
+      allow create: if isVerifiedUser() &&
+        isValidSlug(slug) &&
+        isValidDuoLink(incoming(), slug) &&
+        incoming().iosClicks == 0 &&
+        incoming().androidClicks == 0 &&
+        incoming().desktopClicks == 0 &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      // Action-Based Update: strictly wrapped by validation helper, immutable keys locked
+      allow update: if isVerifiedUser() &&
+        isValidSlug(slug) &&
+        isValidDuoLink(incoming(), slug) &&
+        isOwner(existing().ownerId) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().slug == existing().slug &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          // Action: EditLink configuration or publish status
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'appName',
+            'iosUrl',
+            'androidUrl',
+            'fallbackUrl',
+            'status',
+            'updatedAt'
+          ]) ||
+          // Action: RecordIosClick
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly(['iosClicks', 'avgLatencyMs', 'updatedAt']) &&
+            incoming().iosClicks == existing().iosClicks + 1
+          ) ||
+          // Action: RecordAndroidClick
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly(['androidClicks', 'avgLatencyMs', 'updatedAt']) &&
+            incoming().androidClicks == existing().androidClicks + 1
+          ) ||
+          // Action: RecordDesktopClick
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly(['desktopClicks', 'avgLatencyMs', 'updatedAt']) &&
+            incoming().desktopClicks == existing().desktopClicks + 1
+          )
+        );
+
+      allow delete: if isVerifiedUser() &&
+        isValidSlug(slug) &&
+        isOwner(existing().ownerId);
+
+      // --- Subcollection: /links/{slug}/clicks/{clickId} (Master Gate + Atomicity) ---
+      match /clicks/{clickId} {
+        allow get: if isSignedIn() &&
+          isValidSlug(slug) &&
+          isValidId(clickId) &&
+          existing().ownerId == request.auth.uid &&
+          get(/databases/$(database)/documents/links/$(slug)).data.ownerId == request.auth.uid;
+
+        allow list: if isSignedIn() &&
+          isValidSlug(slug) &&
+          existing().ownerId == request.auth.uid &&
+          get(/databases/$(database)/documents/links/$(slug)).data.ownerId == request.auth.uid;
+
+        allow create: if isVerifiedUser() &&
+          isValidSlug(slug) &&
+          isValidId(clickId) &&
+          isValidClickEvent(incoming(), slug) &&
+          exists(/databases/$(database)/documents/links/$(slug)) &&
+          get(/databases/$(database)/documents/links/$(slug)).data.ownerId == request.auth.uid &&
+          getAfter(/databases/$(database)/documents/links/$(slug)).data.updatedAt == request.time;
+
+        allow update: if false;
+
+        allow delete: if isVerifiedUser() &&
+          isValidSlug(slug) &&
+          isValidId(clickId) &&
+          existing().ownerId == request.auth.uid &&
+          get(/databases/$(database)/documents/links/$(slug)).data.ownerId == request.auth.uid;
+      }
+    }
+
+    // --- Collection: /contactMessages/{messageId} ---
+    match /contactMessages/{messageId} {
+      allow get: if isSignedIn() &&
+        isValidId(messageId) &&
+        existing().ownerId == request.auth.uid;
+
+      allow list: if isSignedIn() &&
+        existing().ownerId == request.auth.uid;
+
+      allow create: if isVerifiedUser() &&
+        isValidId(messageId) &&
+        isValidContactMessage(incoming());
+
+      allow update: if false;
+
+      allow delete: if isVerifiedUser() &&
+        isValidId(messageId) &&
+        existing().ownerId == request.auth.uid;
+    }
+  }
+}
